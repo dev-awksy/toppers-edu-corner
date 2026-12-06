@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>University Merit &amp; Aggregate Calculator | Toppers Study Corner</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/calculator.css" />
+    <link rel="stylesheet" href="css/final-polish.css" />
+    <style id="tsc-calc-renovation">
+        .calc-wrap {
+            max-width: 1180px;
+            margin: 26px auto 64px;
+            padding: 0 20px;
+        }
+
+        .calc-hero {
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 84% 22%, rgba(16, 185, 129, 0.34), transparent 46%), radial-gradient(circle at 12% 82%, rgba(197, 155, 39, 0.16), transparent 48%), linear-gradient(135deg, #050d1a 0%, #0a192f 58%, #072721 100%) !important;
+            color: #ffffff !important;
+            border-radius: 20px !important;
+            padding: 34px 36px !important;
+            border: 1.5px solid rgba(230, 199, 110, 0.38) !important;
+            box-shadow: 0 20px 44px rgba(5, 13, 26, 0.22) !important;
+            margin-bottom: 24px;
+            display: grid;
+            grid-template-columns: 1.45fr 0.55fr;
+            align-items: center;
+            gap: 24px;
+        }
+
+        @media (max-width: 820px) {
+            .calc-hero {
+                grid-template-columns: 1fr;
+                padding: 26px 22px !important;
+            }
+        }
+
+        .calc-hero h1 {
+            color: #ffffff !important;
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            margin: 8px 0 10px;
+            line-height: 1.18;
+        }
+
+        .calc-hero p {
+            color: #cbd5e1 !important;
+            font-size: 0.98rem;
+            max-width: 60ch;
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        .calc-hero-pill-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(230, 199, 110, 0.32);
+            border-radius: 16px;
+            padding: 16px 18px;
+            backdrop-filter: blur(6px);
+            display: grid;
+            gap: 8px;
+        }
+
+            .calc-hero-pill-box span {
+                font-size: 0.75rem;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.09em;
+                color: #e6c76e !important;
+            }
+
+            .calc-hero-pill-box strong {
+                font-size: 0.95rem;
+                color: #ffffff;
+            }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.85fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .calc-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .calc-panel {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            border-top: 4px solid #059669;
+            padding: 26px 28px;
+            box-shadow: 0 14px 34px rgba(10, 25, 47, 0.07);
+        }
+
+            .calc-panel h2 {
+                font-size: 1.15rem;
+                color: #0a192f;
+                margin: 0 0 14px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+            }
+
+        .preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 22px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+        }
+
+        .preset-btn {
+            border: 1.5px solid rgba(15, 23, 42, 0.16);
+            background: #f8fafc;
+            color: #0a192f;
+            border-radius: 999px;
+            padding: 8px 15px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+            .preset-btn:hover {
+                border-color: #059669;
+                background: #ecfdf5;
+                color: #064e3b;
+            }
+
+            .preset-btn.active {
+                background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+                color: #ffffff;
+                border-color: #059669;
+                box-shadow: 0 6px 16px rgba(5, 150, 105, 0.24);
+            }
+
+        .calc-section-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #065f46;
+            margin: 14px 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .live-pct-chip {
+            background: rgba(5, 150, 105, 0.1);
+            color: #065f46;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 800;
+        }
+
+        .calc-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .calc-row-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .calc-row-2,
+            .calc-row-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .calc-field label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+
+        .calc-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(15, 23, 42, 0.16);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #0a192f;
+            background: #ffffff;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+            .calc-input:focus {
+                outline: none;
+                border-color: #059669;
+                box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+            }
+
+        .weight-bar {
+            background: #f1f5f9;
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #0a192f;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .calc-submit-btn {
+            width: 100%;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(5, 150, 105, 0.25);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+            .calc-submit-btn:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 14px 28px rgba(5, 150, 105, 0.32);
+            }
+
+        .result-card {
+            background: linear-gradient(145deg, #050d1a 0%, #0a192f 62%, #072721 100%);
+            color: #ffffff;
+            border-radius: 20px;
+            border: 1.5px solid rgba(230, 199, 110, 0.38);
+            padding: 28px 24px;
+            box-shadow: 0 20px 44px rgba(5, 13, 26, 0.22);
+            position: sticky;
+            top: 20px;
+            text-align: center;
+        }
+
+        .result-score {
+            font-size: clamp(2.5rem, 4.5vw, 3.35rem);
+            font-weight: 800;
+            color: #34d399;
+            line-height: 1.1;
+            margin: 10px 0 8px;
+        }
+
+        #formulaCaption {
+            color: #e6c76e !important;
+            font-weight: 600;
+            margin: 0 0 14px;
+        }
+
+        .result-breakdown {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin: 14px 0;
+            display: grid;
+            gap: 8px;
+            text-align: left;
+            font-size: 0.84rem;
+        }
+
+        .result-breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            color: #cbd5e1;
+        }
+
+            .result-breakdown-row strong {
+                color: #ffffff;
+            }
+
+        .result-note {
+            color: #cbd5e1;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            margin: 12px 0 0;
+        }
+
+        .result-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+            .result-actions .tile-btn {
+                background: linear-gradient(135deg, #065f46, #059669);
+                color: #ffffff;
+                padding: 10px 16px;
+                border-radius: 10px;
+                font-weight: 700;
+                text-decoration: none;
+                font-size: 0.86rem;
+            }
+
+            .result-actions .secondary-link-btn {
+                background: rgba(255, 255, 255, 0.1);
+                color: #ffffff;
+                border: 1px solid rgba(230, 199, 110, 0.4);
+                padding: 9px 15px;
+                border-radius: 10px;
+                font-weight: 700;
+                text-decoration: none;
+                font-size: 0.86rem;
+            }
+
+                .result-actions .secondary-link-btn:hover {
+                    background: rgba(255, 255, 255, 0.18);
+                }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-logo">
+                <img src="images/tsc-emblem.svg" alt="Toppers Study Corner Logo" class="brand-logo-img" />
+                <span class="brand-text-wrap">
+                    <span class="brand-name">Toppers Study Corner</span>
+                    <span class="brand-tagline">Matric • FSc • Tech Skills</span>
+                </span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="matric.html" class="nav-link">Matric</a>
+                <a href="fsc.html" class="nav-link">FSc</a>
+                <a href="quizzes.html" class="nav-link">MCQ Quizzes</a>
+                <a href="courses.html" class="nav-link">Courses</a>
+                <a href="books.html" class="nav-link">Books</a>
+                <a href="order.html" class="nav-link">Get a Book</a>
+                <a href="enroll.html" class="nav-link">Enroll</a>
+                <a href="calculator.html" class="nav-link active">Merit Calc</a>
+                <a href="contribute.html" class="nav-upload-btn">Upload Notes</a>
+                <a href="admin.html" class="nav-admin-link">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="calc-wrap">
+        <section class="calc-hero">
+            <div>
+                <span class="hero-badge" style="margin-bottom:8px;">2026 Admissions Tool</span>
+                <h1>University Merit &amp; Aggregate Calculator</h1>
+                <p>Calculate your admission aggregate instantly for NUST NET, FAST, COMSATS, UET ECAT, MDCAT, or set your own custom formula weights.</p>
+            </div>
+            <div class="calc-hero-pill-box">
+                <span>Supported Formulas</span>
+                <strong>NUST • FAST • COMSATS • UET • MDCAT</strong>
+                <p style="font-size:0.82rem;margin:0;">Live percentage breakdown &amp; custom weight support</p>
+            </div>
+        </section>
+
+        <div class="calc-grid">
+            <section class="calc-panel">
+                <h2>1. Choose University Formula</h2>
+                <div class="preset-row" id="presetButtons">
+                    <button type="button" class="preset-btn active" data-preset="nust">NUST NET (10/15/75)</button>
+                    <button type="button" class="preset-btn" data-preset="fast">FAST (50 FSc / 50 Entry)</button>
+                    <button type="button" class="preset-btn" data-preset="comsats">COMSATS (50 FSc / 50 Entry)</button>
+                    <button type="button" class="preset-btn" data-preset="uet">UET ECAT (17/50/33)</button>
+                    <button type="button" class="preset-btn" data-preset="mdcat">MDCAT (10/40/50)</button>
+                </div>
+
+                <form id="aggregateForm">
+                    <div class="calc-section-label">
+                        <span>2. Academic &amp; Entry Test Marks</span>
+                        <span class="live-pct-chip" id="livePctSummary">Matric 89.09% • FSc 87.27% • Test 72.50%</span>
+                    </div>
+
+                    <div class="calc-row-2">
+                        <div class="calc-field">
+                            <label for="matricObt">Matric Obtained Marks</label>
+                            <input type="number" id="matricObt" class="calc-input" value="980" min="0" step="any" required />
+                        </div>
+                        <div class="calc-field">
+                            <label for="matricTotal">Matric Total Marks</label>
+                            <input type="number" id="matricTotal" class="calc-input" value="1100" min="1" step="any" required />
+                        </div>
+                    </div>
+
+                    <div class="calc-row-2">
+                        <div class="calc-field">
+                            <label for="fscObt">FSc / ICS Obtained Marks</label>
+                            <input type="number" id="fscObt" class="calc-input" value="960" min="0" step="any" required />
+                        </div>
+                        <div class="calc-field">
+                            <label for="fscTotal">FSc / ICS Total Marks</label>
+                            <input type="number" id="fscTotal" class="calc-input" value="1100" min="1" step="any" required />
+                        </div>
+                    </div>
+
+                    <div class="calc-row-2">
+                        <div class="calc-field">
+                            <label for="testObt">Entry Test Obtained Marks</label>
+                            <input type="number" id="testObt" class="calc-input" value="145" min="0" step="any" required />
+                        </div>
+                        <div class="calc-field">
+                            <label for="testTotal">Entry Test Total Marks</label>
+                            <input type="number" id="testTotal" class="calc-input" value="200" min="1" step="any" required />
+                        </div>
+                    </div>
+
+                    <div class="calc-section-label">
+                        <span>3. Formula Weights (%)</span>
+                    </div>
+
+                    <div class="calc-row-3">
+                        <div class="calc-field">
+                            <label for="wMatric">Matric Weight (%)</label>
+                            <input type="number" id="wMatric" class="calc-input" value="10" min="0" max="100" step="any" required />
+                        </div>
+                        <div class="calc-field">
+                            <label for="wFsc">FSc Weight (%)</label>
+                            <input type="number" id="wFsc" class="calc-input" value="15" min="0" max="100" step="any" required />
+                        </div>
+                        <div class="calc-field">
+                            <label for="wTest">Entry Test Weight (%)</label>
+                            <input type="number" id="wTest" class="calc-input" value="75" min="0" max="100" step="any" required />
+                        </div>
+                    </div>
+
+                    <div class="weight-bar" id="weightSummary">Total Weight: 100%</div>
+                    <button type="submit" class="calc-submit-btn">Calculate Aggregate</button>
+                </form>
+            </section>
+
+            <aside class="result-card">
+                <span class="hero-badge" style="margin-bottom:6px;">Estimated Aggregate</span>
+                <div class="result-score" id="aggregateOutput">0.00%</div>
+                <p id="formulaCaption" style="font-size:0.86rem;color:#e6c76e;">Preset: NUST NET (10% Matric, 15% FSc, 75% Test)</p>
+
+                <div class="result-breakdown">
+                    <div class="result-breakdown-row">
+                        <span>Matric Share</span>
+                        <strong id="shareMatric">8.91%</strong>
+                    </div>
+                    <div class="result-breakdown-row">
+                        <span>FSc / ICS Share</span>
+                        <strong id="shareFsc">13.09%</strong>
+                    </div>
+                    <div class="result-breakdown-row">
+                        <span>Entry Test Share</span>
+                        <strong id="shareTest">54.38%</strong>
+                    </div>
+                </div>
+
+                <p class="result-note" id="guidanceNote">Keep practicing chapter MCQs and past papers to boost your entry test score by 5–10%.</p>
+
+                <div class="result-actions">
+                    <a href="quizzes.html" class="tile-btn">Practice MCQs →</a>
+                    <a href="fsc.html" class="secondary-link-btn">Browse FSc Notes</a>
+                </div>
+            </aside>
+        </div>
+
+        <div class="ad-slot-box" style="padding:0;margin-top:28px;">
+            <div class="ad-banner">
+                <div>
+                    <span class="ad-tag">Sponsor / Pro</span>
+                    <strong>TSC Study Pro &amp; Ad Space:</strong> Unlock full topical past-paper bundles, ad-free reading, and priority mock tests—or place your brand sponsor banner here.
+                </div>
+                <button type="button" class="pro-pill-btn" id="previewProPassBtn">Preview Pro Pass</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p class="footer-brand">Toppers Study Corner</p>
+            <p>© 2026 Toppers Study Corner. Built for Students Worldwide.</p>
+        </div>
+    </footer>
+
+    <script src="js/calculator.js"></script>
+    <script src="js/bookmarks.js"></script>
+    <script src="js/academic-doodles.js"></script>
+    <script src="js/order-widget.js"></script>
+    <script src="js/mobile-polish.js"></script>
+</body>
+</html>

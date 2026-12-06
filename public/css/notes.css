@@ -1,0 +1,36 @@
+﻿.notes-container { max-width: 1150px; margin: 0 auto; padding: 48px 16px; }
+.notes-title { font-size: 2rem; font-weight: 800; }
+.notes-subtitle { color: #475569; margin: 6px 0 28px; }
+.filter-bar { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; margin-bottom: 32px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+@media (max-width: 768px) { .filter-bar { grid-template-columns: 1fr; } }
+.filter-input, .filter-select { width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; background: #fff; }
+.notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.note-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+.note-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.badge-section { background: #eff6ff; color: #1d4ed8; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 6px; text-transform: uppercase; }
+.badge-class { background: #f1f5f9; color: #334155; font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 6px; }
+.badge-board { background: #ecfdf5; color: #047857; font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 6px; }
+.note-card-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+.note-card-meta { font-size: 0.8rem; color: #64748b; margin-bottom: 10px; }
+.note-card-desc { font-size: 0.9rem; color: #475569; margin-bottom: 16px; }
+.note-card-footer { padding-top: 14px; border-top: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; }
+.note-author { font-size: 0.8rem; color: #475569; }
+.open-pdf-btn { background: #0f172a; color: #fff; font-size: 0.8rem; font-weight: 600; padding: 8px 14px; border-radius: 8px; text-decoration: none; }
+.open-pdf-btn:hover { background: #1e293b; }
+.empty-state { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 40px; text-align: center; color: #64748b; }
+/* Glowing Separated Section Polish for Sub-Pages */
+.filter-bar, .quiz-card, .contribute-form, .admin-panel, .course-card, .note-card, .login-box {
+  border-color: rgba(203, 213, 225, 0.9) !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(16, 185, 129, 0.07) !important;
+  transition: transform 0.2s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+}
+.note-card:hover, .course-card:hover, .admin-panel:hover, .quiz-card:hover, .contribute-form:hover {
+  border-color: rgba(52, 211, 153, 0.55) !important;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09), 0 0 22px rgba(16, 185, 129, 0.16) !important;
+}
+.open-pdf-btn, .course-btn, .start-quiz-btn, .submit-btn, .btn-approve {
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.35) !important;
+}
+.open-pdf-btn:hover, .course-btn:hover, .start-quiz-btn:hover, .submit-btn:hover, .btn-approve:hover {
+  box-shadow: 0 0 22px rgba(52, 211, 153, 0.62) !important;
+}

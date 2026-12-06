@@ -1,0 +1,30 @@
+﻿.contribute-container { max-width: 680px; margin: 0 auto; padding: 48px 16px; }
+.contribute-title { font-size: 2rem; font-weight: 800; }
+.contribute-subtitle { color: #475569; margin: 6px 0 28px; }
+.contribute-form { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) { .form-row-2, .form-row-3 { grid-template-columns: 1fr; } }
+.form-label { display: block; font-size: 0.875rem; font-weight: 700; margin-bottom: 6px; }
+.form-control { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; background: #fff; }
+.submit-btn { width: 100%; background: #059669; color: #fff; font-weight: 700; padding: 12px; border: none; border-radius: 10px; cursor: pointer; font-size: 0.95rem; }
+.submit-btn:hover { background: #10b981; }
+.submit-btn:disabled { opacity: 0.5; }
+.error-banner { background: #fef2f2; color: #b91c1c; padding: 12px; border-radius: 8px; font-size: 0.875rem; }
+.success-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 36px; text-align: center; }
+/* Glowing Separated Section Polish for Sub-Pages */
+.filter-bar, .quiz-card, .contribute-form, .admin-panel, .course-card, .note-card, .login-box {
+  border-color: rgba(203, 213, 225, 0.9) !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(16, 185, 129, 0.07) !important;
+  transition: transform 0.2s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+}
+.note-card:hover, .course-card:hover, .admin-panel:hover, .quiz-card:hover, .contribute-form:hover {
+  border-color: rgba(52, 211, 153, 0.55) !important;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09), 0 0 22px rgba(16, 185, 129, 0.16) !important;
+}
+.open-pdf-btn, .course-btn, .start-quiz-btn, .submit-btn, .btn-approve {
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.35) !important;
+}
+.open-pdf-btn:hover, .course-btn:hover, .start-quiz-btn:hover, .submit-btn:hover, .btn-approve:hover {
+  box-shadow: 0 0 22px rgba(52, 211, 153, 0.62) !important;
+}

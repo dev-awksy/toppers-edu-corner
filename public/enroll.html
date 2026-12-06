@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Classes &amp; Enrollment — Coming Soon | Toppers Study Corner</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/final-polish.css" />
+    <style>
+        .enroll-stage {
+            position: relative;
+            min-height: calc(100vh - 140px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 20px;
+            overflow: hidden;
+            background: radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.09), transparent 38%), radial-gradient(circle at 85% 78%, rgba(197, 155, 39, 0.11), transparent 42%), #faf9f6;
+        }
+
+        .enroll-doodle-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.55;
+        }
+
+        .enroll-card {
+            position: relative;
+            z-index: 2;
+            max-width: 820px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid rgba(15, 23, 42, 0.10);
+            border-top: 4px solid #c59b27;
+            box-shadow: 0 24px 60px rgba(10, 25, 47, 0.10);
+            padding: 40px 34px;
+            text-align: center;
+        }
+
+        .coming-soon-ribbon {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 18px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            box-shadow: 0 8px 20px rgba(6, 78, 59, 0.24);
+            margin-bottom: 18px;
+        }
+
+        .enroll-perks {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin: 26px 0 28px;
+            text-align: left;
+        }
+
+        .perk-chip {
+            background: #f8fafc;
+            border: 1px solid rgba(15, 23, 42, 0.09);
+            border-left: 3px solid #059669;
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+
+            .perk-chip strong {
+                display: block;
+                color: #0a192f;
+                font-size: 0.9rem;
+                margin-bottom: 2px;
+            }
+
+            .perk-chip span {
+                color: #64748b;
+                font-size: 0.82rem;
+            }
+
+        .notify-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+            .notify-row input {
+                flex: 1 1 240px;
+                padding: 11px 14px;
+                border-radius: 10px;
+                border: 1.5px solid rgba(15, 23, 42, 0.18);
+            }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-logo">
+                <img src="images/tsc-emblem.svg" alt="Toppers Study Corner Logo" class="brand-logo-img" />
+                <span class="brand-text-wrap">
+                    <span class="brand-name">Toppers Study Corner</span>
+                    <span class="brand-tagline">Matric • FSc • Tech Skills</span>
+                </span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="matric.html" class="nav-link">Matric</a>
+                <a href="fsc.html" class="nav-link">FSc</a>
+                <a href="quizzes.html" class="nav-link">MCQ Quizzes</a>
+                <a href="courses.html" class="nav-link">Courses</a>
+                <a href="books.html" class="nav-link">Books</a>
+                <a href="order.html" class="nav-link">Get a Book</a>
+                <a href="enroll.html" class="nav-link active">Enroll</a>
+                <a href="contribute.html" class="nav-upload-btn">Upload Notes</a>
+                <a href="admin.html" class="nav-admin-link">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="enroll-stage">
+        <!-- Elegant Hand-Drawn Style Academic & Botanical Background Doodles -->
+        <svg class="enroll-doodle-bg" viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M70 120C120 70 190 95 210 155C230 215 165 265 110 235C55 205 20 170 70 120Z" stroke="#059669" stroke-width="2" stroke-dasharray="8 8" />
+            <path d="M1040 110L1060 150L1104 156L1072 187L1080 230L1040 209L1000 230L1008 187L976 156L1020 150L1040 110Z" stroke="#C59B27" stroke-width="2" />
+            <path d="M120 560Q180 490 240 560T360 560" stroke="#059669" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="990" cy="530" r="54" stroke="#0A192F" stroke-width="1.8" stroke-dasharray="6 6" />
+            <path d="M965 530L985 550L1020 512" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+
+        <div class="enroll-card">
+            <div class="coming-soon-ribbon">✦ Coming Soon • Live Online Classes (2026-27)</div>
+
+            <!-- Cartoon Scholar Cat Studying on Laptop Doodle -->
+            <div style="margin:6px auto 14px;display:flex;justify-content:center;" aria-hidden="true">
+                <svg width="230" height="175" viewBox="0 0 260 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M36 58C46 42 66 44 68 58" stroke="#C59B27" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M214 48L218 58L228 62L218 66L214 76L210 66L200 62L210 58L214 48Z" fill="#059669" />
+                    <circle cx="48" cy="112" r="5" fill="#E6C76E" />
+                    <path d="M206 118C214 110 226 116 220 126C214 136 200 130 206 118Z" stroke="#059669" stroke-width="2" />
+
+                    <path d="M88 74L78 38L108 56C116 53 123 52 130 52C137 52 144 53 152 56L182 38L172 74C178 83 180 95 176 106C170 120 152 125 130 125C108 125 90 120 84 106C80 95 82 83 88 74Z" fill="#FFFDF9" stroke="#0A192F" stroke-width="3" />
+                    <path d="M89 67L84 47L102 58Z" fill="#FBCFE8" />
+                    <path d="M171 67L176 47L158 58Z" fill="#FBCFE8" />
+
+                    <path d="M80 84C80 52 180 52 180 84" stroke="#064E3B" stroke-width="5" stroke-linecap="round" />
+                    <rect x="70" y="76" width="14" height="26" rx="7" fill="#059669" stroke="#0A192F" stroke-width="2.5" />
+                    <rect x="176" y="76" width="14" height="26" rx="7" fill="#059669" stroke="#0A192F" stroke-width="2.5" />
+
+                    <path d="M104 88C108 82 115 82 119 88" stroke="#0A192F" stroke-width="3" stroke-linecap="round" />
+                    <path d="M141 88C145 82 152 82 156 88" stroke="#0A192F" stroke-width="3" stroke-linecap="round" />
+                    <ellipse cx="98" cy="97" rx="6" ry="3.5" fill="#F9A8D4" opacity="0.7" />
+                    <ellipse cx="162" cy="97" rx="6" ry="3.5" fill="#F9A8D4" opacity="0.7" />
+                    <polygon points="130,95 126,99 134,99" fill="#F472B6" />
+                    <path d="M123 103C126 107 130 105 130 102C130 105 134 107 137 103" stroke="#0A192F" stroke-width="2.3" stroke-linecap="round" />
+
+                    <rect x="76" y="118" width="108" height="58" rx="9" fill="#0A192F" stroke="#C59B27" stroke-width="2.5" />
+                    <circle cx="130" cy="147" r="11" fill="#059669" />
+                    <path d="M125 147L129 151L136 143" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="42" y1="178" x2="218" y2="178" stroke="#0A192F" stroke-width="3" stroke-linecap="round" />
+                    <ellipse cx="92" cy="175" rx="11" ry="6" fill="#FFFDF9" stroke="#0A192F" stroke-width="2.5" />
+                    <ellipse cx="168" cy="175" rx="11" ry="6" fill="#FFFDF9" stroke="#0A192F" stroke-width="2.5" />
+                </svg>
+            </div>
+
+            <h1 style="font-size:clamp(1.85rem, 3.2vw, 2.55rem);margin:0 0 12px;color:#0a192f;">
+                Online Classes &amp; Student Enrollment — Coming Soon
+            </h1>
+            <p style="margin:0 auto;max-width:58ch;color:#475569;font-size:1.02rem;">
+                We are preparing interactive live classes, structured Matric &amp; FSc crash courses, and guided computer science cohorts right here on Toppers Study Corner.
+            </p>
+
+            <div class="enroll-perks">
+                <div class="perk-chip">
+                    <strong>Live Interactive Sessions</strong>
+                    <span>Board-focused lectures with real-time Q&amp;A and doubt clearing.</span>
+                </div>
+                <div class="perk-chip">
+                    <strong>Guided Computer Tracks</strong>
+                    <span>Hands-on C++, Web Development, and foundational tech cohorts.</span>
+                </div>
+                <div class="perk-chip">
+                    <strong>Weekly Assessments</strong>
+                    <span>Marked tests, progress tracking, and personalized feedback.</span>
+                </div>
+            </div>
+
+            <form id="enrollNotifyForm" class="notify-row">
+                <input type="email" id="notifyEmailInput" required placeholder="Enter your email for early access..." />
+                <button type="submit" class="btn-primary" style="padding:11px 20px;cursor:pointer;">Notify Me</button>
+            </form>
+            <p id="notifyConfirmMsg" style="margin:12px 0 0;font-size:0.86rem;font-weight:700;color:#065f46;"></p>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner footer-contact-wrap">
+            <div>
+                <p class="footer-brand">Toppers Study Corner</p>
+                <p style="margin:4px 0 0;color:#cbd5e1;font-size:0.86rem;">Matric • FSc • Tech Skills • Rawalpindi</p>
+            </div>
+            <div class="footer-contact-links">
+                <a href="mailto:toppersstudycorner@gmail.com">Email: toppersstudycorner@gmail.com</a>
+                <a href="enroll.html">Student Enrollment &amp; Queries</a>
+                <a href="contribute.html">Share Notes / Contact Admin</a>
+            </div>
+            <p style="width:100%;margin:10px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);font-size:0.82rem;color:#94a3b8;">© 2026-27 Toppers Study Corner. Built for Students Worldwide.</p>
+        </div>
+    </footer>
+
+    <script>
+            const notifyForm = document.getElementById("enrollNotifyForm");
+            if (notifyForm) {
+              notifyForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                const input = document.getElementById("notifyEmailInput");
+                const msg = document.getElementById("notifyConfirmMsg");
+                if (input instanceof HTMLInputElement && msg) {
+                  const email = input.value.trim();
+                  if (email) {
+                    localStorage.setItem("tsc_enroll_waitlist_email", email);
+                    msg.textContent = "You're on the early-access list (" + email + ")! Our study cat will alert you when classes open.";
+                    input.value = "";
+                  }
+                }
+              });
+            }
+    </script>
+    <script src="js/academic-doodles.js"></script>
+    <script src="js/order-widget.js"></script>
+    <script src="js/mobile-polish.js"></script>
+</body>
+</html>

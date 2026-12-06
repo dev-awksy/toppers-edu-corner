@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Books Library | Toppers Study Corner</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/viewer.css" />
+    <link rel="stylesheet" href="css/bookmarks.css" />
+    <link rel="stylesheet" href="css/final-polish.css" />
+    <style>
+        .books-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 40px 24px 36px !important;
+            background: radial-gradient(circle at 82% 24%, rgba(5, 150, 105, 0.38), transparent 48%), linear-gradient(135deg, #050d1a 0%, #0a192f 60%, #072721 100%) !important;
+            border-bottom: 2px solid rgba(197, 155, 39, 0.45) !important;
+            color: #ffffff !important;
+        }
+        .books-hero h1 { color: #ffffff !important; }
+        .books-hero p { color: #cbd5e1 !important; }
+        .books-hero-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.45fr 0.55fr;
+            align-items: center;
+            gap: 28px;
+        }
+        @media (max-width: 820px) {
+            .books-hero-inner { grid-template-columns: 1fr; text-align: center; }
+        }
+        .doodle-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.38);
+            color: #6ee7b7;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .books-main {
+            max-width: 1180px;
+            margin: 28px auto 64px;
+            padding: 0 22px;
+        }
+        .books-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 24px;
+            background: #ffffff;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(15, 23, 42, 0.10);
+            box-shadow: 0 10px 26px rgba(10, 25, 47, 0.06);
+        }
+        .books-filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .book-filter-pill {
+            border: 1.5px solid rgba(15, 23, 42, 0.15);
+            background: #f8fafc;
+            color: #0a192f;
+            border-radius: 999px;
+            padding: 8px 15px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .book-filter-pill:hover { border-color: #059669; color: #064e3b; }
+        .book-filter-pill.active {
+            background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+            color: #ffffff;
+            border-color: #059669;
+        }
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 22px;
+        }
+        .book-item-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid rgba(15, 23, 42, 0.10);
+            border-top: 4px solid #064e3b;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 12px 28px rgba(10, 25, 47, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .book-item-card:hover {
+            transform: translateY(-4px);
+            border-top-color: #c59b27;
+            box-shadow: 0 20px 40px rgba(10, 25, 47, 0.12);
+        }
+        .book-cover-wrap {
+            position: relative;
+            width: 100%;
+            height: 225px;
+            background: linear-gradient(145deg, #071326 0%, #0d213d 60%, #064e3b 100%);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+        }
+        .book-cover-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .book-cover-fallback {
+            padding: 20px;
+            text-align: center;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .book-cover-fallback-badge {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #e6c76e;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(230, 199, 110, 0.35);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .book-card-body { padding: 18px 20px 14px; flex: 1; }
+        .book-cat-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #064e3b;
+            background: rgba(5, 150, 105, 0.10);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .book-card-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 12px 20px 16px;
+            border-top: 1px solid rgba(15, 23, 42, 0.08);
+            background: #faf9f6;
+        }
+        .btn-get-book {
+            background: linear-gradient(135deg, #c59b27 0%, #eab308 100%);
+            color: #050d1a;
+            border: none;
+            border-radius: 9px;
+            padding: 8px 13px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(197, 155, 39, 0.28);
+        }
+        .btn-read-book {
+            background: linear-gradient(135deg, #065f46, #059669);
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            padding: 8px 13px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .empty-shelf-card {
+            grid-column: 1 / -1;
+            background: #ffffff;
+            border: 1.5px dashed rgba(6, 78, 59, 0.30);
+            border-radius: 20px;
+            padding: 42px 24px;
+            text-align: center;
+            box-shadow: 0 10px 28px rgba(10, 25, 47, 0.05);
+        }
+        .cat-mascot-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(230, 199, 110, 0.32);
+            border-radius: 20px;
+            padding: 18px;
+            text-align: center;
+        }
+        .book-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 160;
+            background: rgba(5, 13, 26, 0.74);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .book-modal-backdrop.open { display: flex; }
+        .book-modal-box {
+            width: min(520px, 96vw);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1px solid rgba(197, 155, 39, 0.45);
+            padding: 24px;
+            box-shadow: 0 24px 60px rgba(5, 13, 26, 0.45);
+        }
+        .book-form-grid { display: grid; gap: 12px; margin-top: 14px; }
+        .book-form-grid label { display: grid; gap: 5px; font-size: 0.84rem; font-weight: 700; color: #0a192f; }
+        .book-form-grid input, .book-form-grid select, .book-form-grid textarea {
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(15, 23, 42, 0.18);
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-logo">
+                <img src="images/tsc-emblem.svg" alt="Toppers Study Corner Logo" class="brand-logo-img" />
+                <span class="brand-text-wrap">
+                    <span class="brand-name">Toppers Study Corner</span>
+                    <span class="brand-tagline">Matric • FSc • Tech Skills</span>
+                </span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="matric.html" class="nav-link">Matric</a>
+                <a href="fsc.html" class="nav-link">FSc</a>
+                <a href="quizzes.html" class="nav-link">MCQ Quizzes</a>
+                <a href="courses.html" class="nav-link">Courses</a>
+                <a href="books.html" class="nav-link active">Books</a>
+                <a href="order.html" class="nav-link">Get a Book</a>
+                <a href="enroll.html" class="nav-link">Enroll</a>
+                <a href="contribute.html" class="nav-upload-btn">Upload Notes</a>
+                <a href="admin.html" class="nav-admin-link">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="books-hero">
+        <div class="books-hero-inner">
+            <div>
+                <div class="doodle-badge">2026-27 Books Library</div>
+                <h1 style="font-size:clamp(1.85rem, 3.2vw, 2.55rem);margin:0 0 12px;color:#ffffff;">
+                    Academic Books, Tech Books, Comics, Motivational &amp; Novels
+                </h1>
+                <p style="margin:0 0 20px;color:#cbd5e1;font-size:1rem;max-width:62ch;">
+                    Browse uploaded books with cover photos—read online or click <strong>Get a Book</strong> to order a printed copy. (Looking for chapter notes? Check Matric, FSc, Courses, or the <strong>Get a Book</strong> tab.)
+                </p>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                    <button type="button" id="openQuickAddBookBtn" style="background:linear-gradient(135deg,#065f46,#059669);color:#ffffff;border:none;padding:11px 18px;border-radius:10px;font-weight:700;cursor:pointer;">+ Add Book With Cover</button>
+                </div>
+            </div>
+
+            <div class="cat-mascot-card">
+                <span style="color:#e6c76e;font-size:0.92rem;font-weight:800;letter-spacing:0.04em;">Curated Book Shelves</span>
+                <span style="color:#cbd5e1;font-size:0.8rem;margin-top:6px;">Academic • Tech • Comics • Motivational • Novels</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="books-main">
+        <div class="books-toolbar">
+            <div class="books-filter-group" id="booksFilterBar">
+                <button type="button" class="book-filter-pill active" data-cat="all">All Books</button>
+                <button type="button" class="book-filter-pill" data-cat="Academic Books">Academic Books</button>
+                <button type="button" class="book-filter-pill" data-cat="Computer Course Books">Tech &amp; Course Books</button>
+                <button type="button" class="book-filter-pill" data-cat="Comics">Comics</button>
+                <button type="button" class="book-filter-pill" data-cat="Motivational">Motivational</button>
+                <button type="button" class="book-filter-pill" data-cat="Novels">Novels</button>
+            </div>
+            <input type="search" id="booksSearchInput" placeholder="Search books, comics, motivational, novels..." style="min-width:250px;padding:9px 14px;border-radius:10px;border:1.5px solid rgba(15,23,42,0.16);" />
+        </div>
+
+        <div id="booksCatalogGrid" class="books-grid"></div>
+    </main>
+
+    <div id="quickAddBookModal" class="book-modal-backdrop">
+        <div class="book-modal-box" role="dialog" aria-modal="true" aria-labelledby="quickAddBookTitle">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <h3 id="quickAddBookTitle" style="margin:0;color:#0a192f;">Add Book With Cover Photo</h3>
+                <button type="button" id="closeQuickAddBookBtn" style="border:none;background:#ef4444;color:#fff;border-radius:8px;padding:6px 11px;font-weight:700;cursor:pointer;">Close</button>
+            </div>
+            <form id="quickAddBookForm" class="book-form-grid">
+                <label>
+                    Book Title
+                    <input type="text" name="title" required placeholder="e.g. Atomic Habits / FSc Physics Book / Comic" />
+                </label>
+                <label>
+                    Book Category
+                    <select name="category">
+                        <option value="Academic Books">Academic School / College Book</option>
+                        <option value="Computer Course Books">Computer Course Book</option>
+                        <option value="Comics">Comic Book</option>
+                        <option value="Motivational">Motivational Book</option>
+                        <option value="Novels">Novel</option>
+                    </select>
+                </label>
+                <label>
+                    Subject / Genre Tag
+                    <input type="text" name="tag" required placeholder="e.g. Self-Growth • English or Physics • 11th" />
+                </label>
+                <label>
+                    Short Description
+                    <textarea name="desc" rows="2" placeholder="Optional details about edition or print availability..."></textarea>
+                </label>
+                <label>
+                    Cover Photo (JPG / PNG / WebP)
+                    <input type="file" name="coverFile" accept="image/*" />
+                </label>
+                <label>
+                    Upload Book PDF (Optional)
+                    <input type="file" name="pdfFile" accept="application/pdf,.pdf" />
+                </label>
+                <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:6px;">
+                    <button type="submit" id="quickBookSaveBtn" style="background:linear-gradient(135deg,#065f46,#059669);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;">Save &amp; Publish Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner footer-contact-wrap">
+            <div>
+                <p class="footer-brand">Toppers Study Corner</p>
+                <p style="margin:4px 0 0;color:#cbd5e1;font-size:0.86rem;">Matric • FSc • Tech Skills • Rawalpindi</p>
+            </div>
+            <div class="footer-contact-links">
+                <a href="mailto:toppersstudycorner@gmail.com">Email: toppersstudycorner@gmail.com</a>
+                <a href="enroll.html">Student Enrollment &amp; Queries</a>
+                <a href="contribute.html">Share Notes / Contact Admin</a>
+            </div>
+            <p style="width:100%;margin:10px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);font-size:0.82rem;color:#94a3b8;">© 2026-27 Toppers Study Corner. Built for Students Worldwide.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/pdf-lib.min.js"></script>
+    <script src="js/viewer.js"></script>
+    <script src="js/bookmarks.js"></script>
+    <script src="js/academic-doodles.js"></script>
+    <script src="js/order-widget.js"></script>
+    <script>
+        // @ts-nocheck
+        const CUSTOM_BOOKS_KEY = "tsc_user_books_only_v1";
+        const BOOK_GENRES = ["Academic Books", "Computer Course Books", "Comics", "Motivational", "Novels"];
+        let allBooks = [];
+        let selectedCat = "all";
+        let searchTerm = "";
+
+        function getClient() {
+            if (window.supabaseClient) return window.supabaseClient;
+            if (typeof db !== "undefined" && db) return db;
+            if (window.db) return window.db;
+            return null;
+        }
+
+        function resolveCoverUrl(rawCover) {
+            if (!rawCover) return "";
+            if (/^https?:\/\//i.test(rawCover) || rawCover.startsWith("data:")) return rawCover;
+            const client = getClient();
+            const bucket = window.TSC_PDF_BUCKET || "study-materials";
+            const clean = rawCover.startsWith(bucket + "/") ? rawCover.slice(bucket.length + 1) : rawCover;
+            if (client && client.storage) {
+                const { data } = client.storage.from(bucket).getPublicUrl(clean);
+                return data?.publicUrl || "";
+            }
+            return rawCover;
+        }
+
+        function getCustomLocalBooks() {
+            try {
+                const list = JSON.parse(localStorage.getItem(CUSTOM_BOOKS_KEY) || "[]");
+                return Array.isArray(list) ? list : [];
+            } catch (_e) {
+                return [];
+            }
+        }
+
+        function saveCustomLocalBook(book) {
+            const current = getCustomLocalBooks();
+            current.unshift(book);
+            localStorage.setItem(CUSTOM_BOOKS_KEY, JSON.stringify(current));
+        }
+
+        function deleteCustomLocalBook(id) {
+            const updated = getCustomLocalBooks().filter((b) => b.id !== id);
+            localStorage.setItem(CUSTOM_BOOKS_KEY, JSON.stringify(updated));
+            loadAllBooksOnly();
+        }
+
+        function classifyBookOnly(row) {
+            const explicitGenre = String(row.book_genre || "").trim();
+            if (explicitGenre && explicitGenre.toLowerCase() !== "notes") {
+                return explicitGenre;
+            }
+            const sec = String(row.section || "").toLowerCase();
+            const rType = String(row.resource_type || "").toLowerCase();
+            const text = `${sec} ${rType} ${row.title || ""} ${row.subject || ""}`.toLowerCase();
+
+            // Exclude regular study notes / past papers / guess papers
+            if (rType === "notes" || rType === "past paper" || rType === "guess paper" || rType === "course handout") {
+                return null;
+            }
+
+            if (/comic|manga|graphic novel/.test(text)) return "Comics";
+            if (/motivat|self[- ]?help|mindset|habits|success/.test(text)) return "Motivational";
+            if (/novel|fiction|story|literature/.test(text)) return "Novels";
+            if (rType === "book" || sec === "books" || /\b(book|textbook|handbook|manual)\b/.test(text)) {
+                return sec === "computer-course" || /c\+\+|python|web|sql|computer|coding/.test(text)
+                    ? "Computer Course Books"
+                    : "Academic Books";
+            }
+            return null;
+        }
+
+        async function fetchSupabaseBooksOnly() {
+            try {
+                const client = getClient();
+                if (!client) return [];
+                const { data, error } = await client
+                    .from("documents")
+                    .select("*")
+                    .eq("status", "approved")
+                    .order("created_at", { ascending: false });
+
+                if (error || !Array.isArray(data)) return [];
+
+                const results = [];
+                for (const row of data) {
+                    const genre = classifyBookOnly(row);
+                    if (!genre) continue;
+                    results.push({
+                        id: "sb-" + row.id,
+                        source: "supabase",
+                        title: row.title || "Book",
+                        category: genre,
+                        tag: `${genre}${row.subject ? " • " + row.subject : ""}`,
+                        desc: row.description || "Approved book in Toppers Study Corner.",
+                        coverUrl: resolveCoverUrl(row.cover_url),
+                        filePath: row.file_path || row.file_url || ""
+                    });
+                }
+                return results;
+            } catch (_err) {
+                return [];
+            }
+        }
+
+        async function loadAllBooksOnly() {
+            const localItems = getCustomLocalBooks();
+            const sbItems = await fetchSupabaseBooksOnly();
+            allBooks = [...localItems, ...sbItems];
+            renderBooks();
+        }
+
+        function escapeAttr(str) {
+            return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        }
+
+        function renderBooks() {
+            const grid = document.getElementById("booksCatalogGrid");
+            if (!grid) return;
+
+            const filtered = allBooks.filter((b) => {
+                const matchCat = selectedCat === "all" || (b.category || "").toLowerCase() === selectedCat.toLowerCase();
+                const q = searchTerm.trim().toLowerCase();
+                const matchText =
+                    !q ||
+                    (b.title || "").toLowerCase().includes(q) ||
+                    (b.desc || "").toLowerCase().includes(q) ||
+                    (b.tag || "").toLowerCase().includes(q) ||
+                    (b.category || "").toLowerCase().includes(q);
+                return matchCat && matchText;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-shelf-card">
+                        <div style="font-size:2.2rem;margin-bottom:8px;">📚</div>
+                        <h3 style="margin:0 0 8px;color:#0a192f;font-size:1.22rem;">No Books in This Shelf Yet</h3>
+                        <p style="margin:0 auto 18px;max-width:52ch;color:#475569;font-size:0.95rem;">
+                            Add Academic Books, Computer Course Books, Comics, Motivational books, or Novels with a cover photo.
+                        </p>
+                        <button type="button" onclick="document.getElementById('openQuickAddBookBtn').click()" style="background:linear-gradient(135deg,#065f46,#059669);color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;">+ Add Book With Cover</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered
+                .map((item) => {
+                    const coverHtml = item.coverUrl
+                        ? `<img src="${item.coverUrl}" alt="${escapeAttr(item.title)} cover" class="book-cover-img" loading="lazy" />`
+                        : `<div class="book-cover-fallback">
+                               <span class="book-cover-fallback-badge">${item.category || "Book"}</span>
+                               <strong style="font-size:1.05rem;line-height:1.3;max-width:22ch;">${item.title}</strong>
+                           </div>`;
+
+                    return `
+                        <article class="book-item-card">
+                            <div>
+                                <div class="book-cover-wrap">${coverHtml}</div>
+                                <div class="book-card-body">
+                                    <span class="book-cat-tag">${item.tag}</span>
+                                    <h3 style="margin:10px 0 6px;font-size:1.08rem;color:#0a192f;">${item.title}</h3>
+                                    <p style="margin:0;color:#475569;font-size:0.88rem;line-height:1.48;">${item.desc || "Available for online reading and print order."}</p>
+                                </div>
+                            </div>
+                            <div class="book-card-footer">
+                                <div style="display:flex;align-items:center;gap:6px;">
+                                    ${item.source === "local" ? `<button type="button" onclick="deleteCustomLocalBook('${escapeAttr(item.id)}')" style="border:none;background:transparent;color:#dc2626;font-size:0.76rem;font-weight:700;cursor:pointer;">Remove</button>` : ""}
+                                    ${item.filePath ? `<button type="button" class="btn-read-book" onclick="openPdfInSite('${escapeAttr(item.filePath)}', '${escapeAttr(item.title)}')">Read PDF</button>` : ""}
+                                </div>
+                                <button type="button" class="btn-get-book" onclick="openGetBookModal('${escapeAttr(item.title)}', '${escapeAttr(item.category)}', '${escapeAttr(item.id)}')">Get a Book</button>
+                            </div>
+                        </article>
+                    `;
+                })
+                .join("");
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".book-filter-pill").forEach((pill) => {
+                pill.addEventListener("click", function () {
+                    document.querySelectorAll(".book-filter-pill").forEach((p) => p.classList.remove("active"));
+                    pill.classList.add("active");
+                    selectedCat = pill.getAttribute("data-cat") || "all";
+                    renderBooks();
+                });
+            });
+
+            document.getElementById("booksSearchInput")?.addEventListener("input", function (e) {
+                searchTerm = e.target.value || "";
+                renderBooks();
+            });
+
+            const addModal = document.getElementById("quickAddBookModal");
+            document.getElementById("openQuickAddBookBtn")?.addEventListener("click", () => addModal?.classList.add("open"));
+            document.getElementById("closeQuickAddBookBtn")?.addEventListener("click", () => addModal?.classList.remove("open"));
+            addModal?.addEventListener("click", (e) => { if (e.target === addModal) addModal.classList.remove("open"); });
+
+            document.getElementById("quickAddBookForm")?.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                const btn = document.getElementById("quickBookSaveBtn");
+                if (btn) { btn.disabled = true; btn.textContent = "Uploading..."; }
+
+                const fd = new FormData(e.target);
+                const titleVal = String(fd.get("title") || "").trim();
+                const catVal = String(fd.get("category") || "Academic Books").trim();
+                const tagVal = String(fd.get("tag") || catVal).trim();
+                const descVal = String(fd.get("desc") || "").trim();
+                const coverFile = fd.get("coverFile");
+                const pdfFile = fd.get("pdfFile");
+                const client = getClient();
+                const bucket = window.TSC_PDF_BUCKET || "study-materials";
+
+                let coverUrl = "";
+                let pdfPath = "";
+
+                if (coverFile && typeof coverFile === "object" && coverFile.size > 0) {
+                    if (client) {
+                        const coverName = `covers/${Date.now()}-${String(coverFile.name || "cover.jpg").replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+                        const upCover = await client.storage.from(bucket).upload(coverName, coverFile);
+                        if (!upCover.error) {
+                            coverUrl = resolveCoverUrl(coverName);
+                        }
+                    }
+                    if (!coverUrl) {
+                        coverUrl = await new Promise((resolve) => {
+                            const reader = new FileReader();
+                            reader.onload = () => resolve(String(reader.result || ""));
+                            reader.onerror = () => resolve("");
+                            reader.readAsDataURL(coverFile);
+                        });
+                    }
+                }
+
+                if (pdfFile && typeof pdfFile === "object" && pdfFile.size > 0 && client) {
+                    const pdfName = `approved/${Date.now()}-${String(pdfFile.name || "book.pdf").replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+                    const upPdf = await client.storage.from(bucket).upload(pdfName, pdfFile);
+                    if (!upPdf.error) {
+                        pdfPath = pdfName;
+                    }
+                }
+
+                if (client) {
+                    try {
+                        await client.from("documents").insert([{
+                            title: titleVal,
+                            section: catVal === "Computer Course Books" ? "computer-course" : "books",
+                            class_level: "Books",
+                            board: "General",
+                            resource_type: "Book",
+                            book_genre: catVal,
+                            subject: tagVal,
+                            description: descVal || "Uploaded book",
+                            cover_url: coverUrl || null,
+                            file_path: pdfPath || "",
+                            status: "approved"
+                        }]);
+                    } catch (_err) {}
+                }
+
+                saveCustomLocalBook({
+                    id: "local-" + Date.now(),
+                    source: "local",
+                    title: titleVal,
+                    category: catVal,
+                    tag: `${catVal} • ${tagVal}`,
+                    desc: descVal,
+                    coverUrl: coverUrl,
+                    filePath: pdfPath
+                });
+
+                if (btn) { btn.disabled = false; btn.textContent = "Save & Publish Book"; }
+                e.target.reset();
+                addModal?.classList.remove("open");
+                await loadAllBooksOnly();
+            });
+
+            loadAllBooksOnly();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Get a Book &amp; Printed Notes | Toppers Study Corner</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/viewer.css" />
+    <link rel="stylesheet" href="css/bookmarks.css" />
+    <link rel="stylesheet" href="css/final-polish.css" />
+    <style>
+        .order-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 40px 24px 36px !important;
+            background: radial-gradient(circle at 82% 24%, rgba(197, 155, 39, 0.25), transparent 48%), linear-gradient(135deg, #050d1a 0%, #0a192f 60%, #072721 100%) !important;
+            border-bottom: 2px solid rgba(197, 155, 39, 0.45) !important;
+            color: #ffffff !important;
+        }
+        .order-hero-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.4fr 0.6fr;
+            align-items: center;
+            gap: 28px;
+        }
+        @media (max-width: 820px) {
+            .order-hero-inner { grid-template-columns: 1fr; text-align: center; }
+        }
+        .order-main {
+            max-width: 1180px;
+            margin: 28px auto 64px;
+            padding: 0 22px;
+        }
+        .order-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 24px;
+            background: #ffffff;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(15, 23, 42, 0.10);
+            box-shadow: 0 10px 26px rgba(10, 25, 47, 0.06);
+        }
+        .order-filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+        .order-filter-pill {
+            border: 1.5px solid rgba(15, 23, 42, 0.15);
+            background: #f8fafc;
+            color: #0a192f;
+            border-radius: 999px;
+            padding: 8px 15px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .order-filter-pill.active {
+            background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+            color: #ffffff;
+            border-color: #059669;
+        }
+        .order-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+            gap: 22px;
+        }
+        .order-item-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid rgba(15, 23, 42, 0.10);
+            border-top: 4px solid #c59b27;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 12px 28px rgba(10, 25, 47, 0.06);
+        }
+        .order-cover-wrap {
+            width: 100%;
+            height: 210px;
+            background: linear-gradient(145deg, #071326 0%, #0d213d 60%, #064e3b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .order-cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .order-cover-fallback { padding: 18px; text-align: center; color: #f8fafc; }
+        .order-card-body { padding: 16px 18px 12px; flex: 1; }
+        .order-cat-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #064e3b;
+            background: rgba(5, 150, 105, 0.10);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .order-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 12px 18px 16px;
+            border-top: 1px solid rgba(15, 23, 42, 0.08);
+            background: #faf9f6;
+        }
+        .btn-get-book {
+            background: linear-gradient(135deg, #c59b27 0%, #eab308 100%);
+            color: #050d1a;
+            border: none;
+            border-radius: 9px;
+            padding: 8px 14px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(197, 155, 39, 0.28);
+        }
+        .btn-read-book {
+            background: linear-gradient(135deg, #065f46, #059669);
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            padding: 8px 13px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-logo">
+                <img src="images/tsc-emblem.svg" alt="Toppers Study Corner Logo" class="brand-logo-img" />
+                <span class="brand-text-wrap">
+                    <span class="brand-name">Toppers Study Corner</span>
+                    <span class="brand-tagline">Matric • FSc • Tech Skills</span>
+                </span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="matric.html" class="nav-link">Matric</a>
+                <a href="fsc.html" class="nav-link">FSc</a>
+                <a href="quizzes.html" class="nav-link">MCQ Quizzes</a>
+                <a href="courses.html" class="nav-link">Courses</a>
+                <a href="books.html" class="nav-link">Books</a>
+                <a href="order.html" class="nav-link active">Get a Book</a>
+                <a href="enroll.html" class="nav-link">Enroll</a>
+                <a href="contribute.html" class="nav-upload-btn">Upload Notes</a>
+                <a href="admin.html" class="nav-admin-link">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="order-hero">
+        <div class="order-hero-inner">
+            <div>
+                <span class="hero-badge" style="margin-bottom:12px;">Printed Hardcopies &amp; Spiral-Bound Notes</span>
+                <h1 style="font-size:clamp(1.85rem, 3.2vw, 2.55rem);margin:0 0 12px;color:#ffffff;">
+                    Get a Book or Printed Notes Delivered
+                </h1>
+                <p style="margin:0 0 18px;color:#cbd5e1;font-size:1rem;max-width:62ch;">
+                    Choose any uploaded study note, Matric/FSc book, tech handbook, comic, motivational book, or novel below and click <strong>Get a Book</strong>—or request a custom print order.
+                </p>
+                <button type="button" onclick="openGetBookModal('', 'Custom Book / Notes Request', '')" class="btn-get-book" style="padding:11px 20px;font-size:0.92rem;">+ Request Custom Book / Notes Print</button>
+            </div>
+            <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(230,199,110,0.35);border-radius:18px;padding:18px;text-align:center;">
+                <strong style="color:#e6c76e;display:block;font-size:0.95rem;">All Uploads Orderable</strong>
+                <span style="color:#cbd5e1;font-size:0.82rem;">Notes • Books • Comics • Motivational • Novels</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="order-main">
+        <div class="order-toolbar">
+            <div class="order-filter-group" id="orderFilterBar">
+                <button type="button" class="order-filter-pill active" data-cat="all">All Notes &amp; Books</button>
+                <button type="button" class="order-filter-pill" data-cat="Notes">Study Notes</button>
+                <button type="button" class="order-filter-pill" data-cat="Academic Books">Academic Books</button>
+                <button type="button" class="order-filter-pill" data-cat="Computer Course Books">Tech Books</button>
+                <button type="button" class="order-filter-pill" data-cat="Comics">Comics</button>
+                <button type="button" class="order-filter-pill" data-cat="Motivational">Motivational</button>
+                <button type="button" class="order-filter-pill" data-cat="Novels">Novels</button>
+            </div>
+            <input type="search" id="orderSearchInput" placeholder="Search any note or book to order..." style="min-width:250px;padding:9px 14px;border-radius:10px;border:1.5px solid rgba(15,23,42,0.16);" />
+        </div>
+
+        <div id="orderCatalogGrid" class="order-grid"></div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner footer-contact-wrap">
+            <div>
+                <p class="footer-brand">Toppers Study Corner</p>
+                <p style="margin:4px 0 0;color:#cbd5e1;font-size:0.86rem;">Matric • FSc • Tech Skills • Rawalpindi</p>
+            </div>
+            <div class="footer-contact-links">
+                <a href="mailto:toppersstudycorner@gmail.com">Email: toppersstudycorner@gmail.com</a>
+                <a href="enroll.html">Student Enrollment &amp; Queries</a>
+                <a href="contribute.html">Share Notes / Contact Admin</a>
+            </div>
+            <p style="width:100%;margin:10px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);font-size:0.82rem;color:#94a3b8;">© 2026-27 Toppers Study Corner. Built for Students Worldwide.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/pdf-lib.min.js"></script>
+    <script src="js/viewer.js"></script>
+    <script src="js/bookmarks.js"></script>
+    <script src="js/academic-doodles.js"></script>
+    <script src="js/order-widget.js"></script>
+    <script>
+        // @ts-nocheck
+        let orderableItems = [];
+        let selectedOrderCat = "all";
+        let orderSearch = "";
+
+        function getClient() {
+            if (window.supabaseClient) return window.supabaseClient;
+            if (typeof db !== "undefined" && db) return db;
+            if (window.db) return window.db;
+            return null;
+        }
+
+        function resolveCoverUrl(rawCover) {
+            if (!rawCover) return "";
+            if (/^https?:\/\//i.test(rawCover) || rawCover.startsWith("data:")) return rawCover;
+            const client = getClient();
+            const bucket = window.TSC_PDF_BUCKET || "study-materials";
+            const clean = rawCover.startsWith(bucket + "/") ? rawCover.slice(bucket.length + 1) : rawCover;
+            if (client && client.storage) {
+                const { data } = client.storage.from(bucket).getPublicUrl(clean);
+                return data?.publicUrl || "";
+            }
+            return rawCover;
+        }
+
+        function detectCategory(row) {
+            if (row.book_genre) return row.book_genre;
+            const sec = String(row.section || "").toLowerCase();
+            const rType = String(row.resource_type || "").toLowerCase();
+            const text = `${sec} ${rType} ${row.title || ""} ${row.subject || ""}`.toLowerCase();
+            if (/comic|manga/.test(text)) return "Comics";
+            if (/motivat|self[- ]?help|habits/.test(text)) return "Motivational";
+            if (/novel|fiction/.test(text)) return "Novels";
+            if (rType === "book" || sec === "books") {
+                return sec === "computer-course" ? "Computer Course Books" : "Academic Books";
+            }
+            return "Notes";
+        }
+
+        function escapeAttr(str) {
+            return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        }
+
+        async function loadAllOrderableItems() {
+            const client = getClient();
+            let sbItems = [];
+            if (client) {
+                try {
+                    const { data } = await client
+                        .from("documents")
+                        .select("*")
+                        .eq("status", "approved")
+                        .order("created_at", { ascending: false });
+                    if (Array.isArray(data)) {
+                        sbItems = data.map((row) => {
+                            const cat = detectCategory(row);
+                            return {
+                                id: String(row.id),
+                                title: row.title || "Study Material",
+                                category: cat,
+                                tag: `${cat}${row.subject ? " • " + row.subject : ""}${row.class_level ? " • " + row.class_level : ""}`,
+                                desc: row.description || "Available as printed copy or online PDF.",
+                                coverUrl: resolveCoverUrl(row.cover_url),
+                                filePath: row.file_path || row.file_url || ""
+                            };
+                        });
+                    }
+                } catch (_e) {}
+            }
+
+            let localBooks = [];
+            try {
+                const saved = JSON.parse(localStorage.getItem("tsc_user_books_only_v1") || "[]");
+                if (Array.isArray(saved)) localBooks = saved;
+            } catch (_e) {}
+
+            orderableItems = [...localBooks, ...sbItems];
+            renderOrderCatalog();
+        }
+
+        function renderOrderCatalog() {
+            const grid = document.getElementById("orderCatalogGrid");
+            if (!grid) return;
+
+            const filtered = orderableItems.filter((item) => {
+                const matchCat = selectedOrderCat === "all" || (item.category || "").toLowerCase() === selectedOrderCat.toLowerCase();
+                const q = orderSearch.trim().toLowerCase();
+                const matchText =
+                    !q ||
+                    (item.title || "").toLowerCase().includes(q) ||
+                    (item.tag || "").toLowerCase().includes(q) ||
+                    (item.desc || "").toLowerCase().includes(q);
+                return matchCat && matchText;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border-radius:16px;padding:36px;text-align:center;border:1.5px dashed rgba(6,78,59,0.3);">
+                    <h3 style="margin:0 0 8px;color:#0a192f;">No Matching Items Found</h3>
+                    <p style="margin:0 0 16px;color:#475569;">Click below to place a custom book or printed notes order.</p>
+                    <button type="button" class="btn-get-book" onclick="openGetBookModal('', 'Custom Order', '')">+ Place Custom Order</button>
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((item) => {
+                const coverHtml = item.coverUrl
+                    ? `<img src="${item.coverUrl}" alt="${escapeAttr(item.title)}" class="order-cover-img" loading="lazy" />`
+                    : `<div class="order-cover-fallback">
+                           <span style="display:inline-block;font-size:0.7rem;font-weight:800;text-transform:uppercase;color:#e6c76e;border:1px solid rgba(230,199,110,0.4);padding:3px 10px;border-radius:999px;margin-bottom:8px;">${item.category}</span>
+                           <strong style="display:block;font-size:1rem;">${item.title}</strong>
+                       </div>`;
+
+                return `
+                    <article class="order-item-card">
+                        <div>
+                            <div class="order-cover-wrap">${coverHtml}</div>
+                            <div class="order-card-body">
+                                <span class="order-cat-tag">${item.tag}</span>
+                                <h3 style="margin:10px 0 6px;font-size:1.06rem;color:#0a192f;">${item.title}</h3>
+                                <p style="margin:0;color:#475569;font-size:0.86rem;">${item.desc}</p>
+                            </div>
+                        </div>
+                        <div class="order-card-footer">
+                            ${item.filePath ? `<button type="button" class="btn-read-book" onclick="openPdfInSite('${escapeAttr(item.filePath)}', '${escapeAttr(item.title)}')">Read PDF</button>` : `<span></span>`}
+                            <button type="button" class="btn-get-book" onclick="openGetBookModal('${escapeAttr(item.title)}', '${escapeAttr(item.category)}', '${escapeAttr(item.id)}')">Get a Book</button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".order-filter-pill").forEach((pill) => {
+                pill.addEventListener("click", function () {
+                    document.querySelectorAll(".order-filter-pill").forEach((p) => p.classList.remove("active"));
+                    pill.classList.add("active");
+                    selectedOrderCat = pill.getAttribute("data-cat") || "all";
+                    renderOrderCatalog();
+                });
+            });
+
+            document.getElementById("orderSearchInput")?.addEventListener("input", function (e) {
+                orderSearch = e.target.value || "";
+                renderOrderCatalog();
+            });
+
+            loadAllOrderableItems();
+        });
+    </script>
+    <script src="js/mobile-polish.js"></script>
+</body>
+</html>

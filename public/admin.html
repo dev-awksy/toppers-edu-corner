@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Control Center | Toppers Study Corner</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <link rel="stylesheet" href="css/final-polish.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-logo">
+                <img src="images/tsc-emblem.svg" alt="Toppers Study Corner Logo" class="brand-logo-img" />
+                <span class="brand-text-wrap">
+                    <span class="brand-name">Toppers Study Corner</span>
+                    <span class="brand-tagline">Matric • FSc • Tech Skills</span>
+                </span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="matric.html" class="nav-link">Matric</a>
+                <a href="fsc.html" class="nav-link">FSc</a>
+                <a href="quizzes.html" class="nav-link">MCQ Quizzes</a>
+                <a href="courses.html" class="nav-link">Courses</a>
+                <a href="books.html" class="nav-link">Books</a>
+                <a href="order.html" class="nav-link">Get a Book</a>
+                <a href="enroll.html" class="nav-link">Enroll</a>
+                <a href="contribute.html" class="nav-upload-btn">Upload Notes</a>
+                <a href="admin.html" class="nav-admin-link active">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <form id="adminLoginForm" class="login-box">
+            <h2>Admin Portal Login</h2>
+            <p id="loginErrorText" class="hidden" style="color:#b91c1c;font-size:0.875rem;"></p>
+            <input type="email" id="adminEmail" required class="admin-input" placeholder="Admin Email" />
+            <input type="password" id="adminPassword" required class="admin-input" placeholder="Password" />
+            <button type="submit" class="btn-dark">Sign In</button>
+        </form>
+
+        <div id="adminDashboard" class="admin-container hidden">
+            <div class="admin-topbar">
+                <div>
+                    <h1 style="font-size:1.75rem;font-weight:800;">Admin Control Center</h1>
+                    <small id="adminEmailDisplay" style="color:#64748b;"></small>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <div class="tab-group">
+                        <button type="button" id="tabDocsBtn" class="tab-btn active">Documents</button>
+                        <button type="button" id="tabMcqsBtn" class="tab-btn">MCQ Quiz Bank</button>
+                    </div>
+                    <button type="button" id="signOutBtn" class="btn-reject">Sign Out</button>
+                </div>
+            </div>
+
+            <div id="docsSection">
+                <section class="admin-panel">
+                    <h2 id="pendingCountHeading">Pending Student Submissions</h2>
+                    <div id="pendingDocsList">Loading queue...</div>
+                </section>
+                <section class="admin-panel">
+                    <h2>Upload Official Document / Book With Cover</h2>
+                    <form id="adminDirectUploadForm" class="admin-grid-3">
+                        <select id="adminDocSection" class="admin-input">
+                            <option value="matric">Matric</option>
+                            <option value="fsc">FSc / ICS</option>
+                            <option value="computer-course">Computer Course</option>
+                            <option value="books">Books &amp; Library</option>
+                        </select>
+                        <select id="adminDocClass" class="admin-input">
+                            <option value="9th">9th Class</option>
+                            <option value="10th">10th Class</option>
+                            <option value="11th">11th Class</option>
+                            <option value="12th">12th Class</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Books">Books</option>
+                            <option value="Intermediate">Intermediate</option>
+                        </select>
+                        <select id="adminDocBoard" class="admin-input">
+                            <option value="FBISE">FBISE</option>
+                            <option value="Punjab Board">Punjab Board</option>
+                            <option value="General">General / Global</option>
+                        </select>
+                        <select id="adminDocGenre" class="admin-input">
+                            <option value="Notes">Category: Study Notes</option>
+                            <option value="Academic Books">Category: Academic Book</option>
+                            <option value="Computer Course Books">Category: Computer Course Book</option>
+                            <option value="Comics">Category: Comic Book</option>
+                            <option value="Motivational">Category: Motivational Book</option>
+                            <option value="Novels">Category: Novel</option>
+                        </select>
+                        <input type="text" id="adminDocSubject" required class="admin-input" placeholder="Subject / Genre" />
+                        <input type="text" id="adminDocTitle" required class="admin-input" placeholder="Document / Book Title" />
+                        <input type="file" id="adminPdfFile" accept=".pdf" required class="admin-input" title="Upload PDF" />
+                        <input type="file" id="adminCoverFile" accept="image/*" class="admin-input" title="Upload Cover Photo (Optional)" />
+                        <button type="submit" id="adminUploadBtn" class="btn-dark">Upload &amp; Publish</button>
+                    </form>
+                </section>
+                <section class="admin-panel">
+                    <h2 id="approvedCountHeading">Published Documents</h2>
+                    <div id="approvedDocsList"></div>
+                </section>
+            </div>
+
+            <div id="mcqsSection" class="hidden">
+                <section class="admin-panel">
+                    <h2>Add New MCQ Question</h2>
+                    <form id="addMcqForm" style="display:flex;flex-direction:column;gap:12px;">
+                        <div class="admin-grid-3">
+                            <select id="mcqSection" class="admin-input">
+                                <option value="matric">Matric</option>
+                                <option value="fsc">FSc / ICS</option>
+                                <option value="computer-course">Computer Course</option>
+                            </select>
+                            <select id="mcqClass" class="admin-input">
+                                <option value="9th">9th Class</option>
+                                <option value="10th">10th Class</option>
+                                <option value="11th">11th Class</option>
+                                <option value="12th">12th Class</option>
+                                <option value="Beginner">Beginner</option>
+                                <option value="Books">Books</option>
+                                <option value="Intermediate">Intermediate</option>
+                            </select>
+                            <input type="text" id="mcqSubject" required class="admin-input" placeholder="Subject (e.g. Physics)" />
+                            <input type="text" id="mcqChapter" required class="admin-input" placeholder="Chapter (e.g. Chapter 1)" />
+                        </div>
+                        <input type="text" id="mcqQuestion" required class="admin-input" placeholder="MCQ Question statement..." />
+                        <div class="admin-grid-3">
+                            <input type="text" id="mcqOptA" required class="admin-input" placeholder="Option A" />
+                            <input type="text" id="mcqOptB" required class="admin-input" placeholder="Option B" />
+                            <input type="text" id="mcqOptC" required class="admin-input" placeholder="Option C" />
+                            <input type="text" id="mcqOptD" required class="admin-input" placeholder="Option D" />
+                            <select id="mcqCorrect" class="admin-input">
+                                <option value="A">Correct: Option A</option>
+                                <option value="B">Correct: Option B</option>
+                                <option value="C">Correct: Option C</option>
+                                <option value="D">Correct: Option D</option>
+                            </select>
+                            <input type="text" id="mcqExplanation" class="admin-input" placeholder="Explanation" />
+                        </div>
+                        <button type="submit" class="btn-approve" style="width:160px;padding:10px;">Save MCQ</button>
+                    </form>
+                </section>
+                <section class="admin-panel">
+                    <h2>Bulk Import MCQs (JSON)</h2>
+                    <textarea id="bulkJsonInput" rows="3" class="admin-input" style="font-family:monospace;margin-bottom:10px;" placeholder='[{"section":"matric","class_level":"9th","board":"FBISE","subject":"Physics","chapter":"Chapter 1","question":"...","option_a":"...","option_b":"...","option_c":"...","option_d":"...","correct_option":"A","explanation":"..."}]'></textarea>
+                    <button type="button" id="bulkImportBtn" class="btn-dark">Import JSON Questions</button>
+                </section>
+                <section class="admin-panel">
+                    <h2 id="mcqCountHeading">Question Bank</h2>
+                    <div id="mcqBankList"></div>
+                </section>
+            </div>
+
+            <section class="admin-panel" id="adminOrdersPanel">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+                    <h2 id="bookOrdersHeading" style="margin:0;">Book &amp; Notes Orders</h2>
+                    <button type="button" id="refreshOrdersBtn" class="btn-dark" style="padding:8px 14px;font-size:0.82rem;">Refresh Orders</button>
+                </div>
+                <div id="bookOrdersList">Loading orders...</div>
+            </section>
+
+            <section class="tsc-admin-fb-panel" id="adminFeedbackPanel" aria-labelledby="adminFbHeading">
+                <div class="tsc-admin-fb-head">
+                    <div>
+                        <span class="hero-badge" style="margin-bottom:6px;">Student Voice • 2026-27</span>
+                        <h2 id="adminFbHeading">Student Feedback &amp; Topic Requests</h2>
+                    </div>
+                    <div class="tsc-admin-fb-controls">
+                        <select id="adminFbFilter" class="tsc-admin-fb-select" aria-label="Filter feedback by topic">
+                            <option value="all">All Topics</option>
+                            <option value="Request Notes / Past Papers">Request Notes / Past Papers</option>
+                            <option value="MCQ Quiz Suggestion">MCQ Quiz Suggestion</option>
+                            <option value="Website Experience">Website Experience</option>
+                            <option value="Report an Issue">Report an Issue</option>
+                        </select>
+                        <button type="button" class="tsc-admin-fb-btn" id="adminFbRefreshBtn">Refresh</button>
+                    </div>
+                </div>
+
+                <div class="tsc-admin-fb-list" id="adminFeedbackList">
+                    <p class="tsc-admin-fb-empty">Loading student feedback...</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner footer-contact-wrap">
+            <div>
+                <p class="footer-brand">Toppers Study Corner</p>
+                <p style="margin:4px 0 0;color:#cbd5e1;font-size:0.86rem;">Matric • FSc • Tech Skills • Rawalpindi</p>
+            </div>
+            <div class="footer-contact-links">
+                <a href="mailto:toppersstudycorner@gmail.com">Email: toppersstudycorner@gmail.com</a>
+                <a href="enroll.html">Student Enrollment &amp; Queries</a>
+                <a href="contribute.html">Share Notes / Contact Admin</a>
+            </div>
+            <p style="width:100%;margin:10px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);font-size:0.82rem;color:#94a3b8;">© 2026-27 Toppers Study Corner. Built for Students Worldwide.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/admin-enhance.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/feedback.js"></script>
+    <script src="js/academic-doodles.js"></script>
+    <script src="js/order-widget.js"></script>
+    <script src="js/mobile-polish.js"></script>
+</body>
+</html>

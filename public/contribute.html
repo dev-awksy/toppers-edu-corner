@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload Notes &amp; Books | Toppers Study Corner</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/viewer.css" />
+    <link rel="stylesheet" href="css/bookmarks.css" />
+    <link rel="stylesheet" href="css/final-polish.css" />
+    <style>
+        .contrib-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 40px 24px 36px !important;
+            background: radial-gradient(circle at 84% 22%, rgba(5, 150, 105, 0.36), transparent 48%), linear-gradient(135deg, #050d1a 0%, #0a192f 60%, #072721 100%) !important;
+            border-bottom: 2px solid rgba(197, 155, 39, 0.45) !important;
+            color: #ffffff !important;
+        }
+        .contrib-hero-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            align-items: center;
+            gap: 28px;
+            position: relative;
+            z-index: 5;
+        }
+        @media (max-width: 860px) {
+            .contrib-hero-inner { grid-template-columns: 1fr; text-align: center; }
+        }
+        .contrib-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.38);
+            color: #6ee7b7;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .contrib-steps-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(230, 199, 110, 0.35);
+            border-radius: 18px;
+            padding: 18px 20px;
+            display: grid;
+            gap: 10px;
+            text-align: left;
+        }
+        .contrib-step-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+        }
+        .contrib-step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #c59b27, #eab308);
+            color: #050d1a;
+            font-weight: 800;
+            font-size: 0.76rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contrib-main {
+            position: relative;
+            z-index: 10;
+            max-width: 1180px;
+            margin: 30px auto 68px;
+            padding: 0 22px;
+            display: grid;
+            grid-template-columns: 1.45fr 0.85fr;
+            gap: 26px;
+            align-items: start;
+        }
+        @media (max-width: 920px) {
+            .contrib-main { grid-template-columns: 1fr; }
+        }
+
+        .contrib-studio-card {
+            position: relative;
+            z-index: 15;
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid rgba(15, 23, 42, 0.10);
+            border-top: 4px solid #059669;
+            padding: 26px 28px;
+            box-shadow: 0 14px 36px rgba(10, 25, 47, 0.07);
+        }
+        .contrib-studio-card::before,
+        .contrib-studio-card::after,
+        .contrib-main::before,
+        .contrib-main::after {
+            pointer-events: none !important;
+        }
+        .studio-section-label {
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #059669;
+            margin: 0 0 10px;
+        }
+        .tsc-type-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+            position: relative;
+            z-index: 20;
+        }
+        .tsc-type-chip {
+            pointer-events: auto !important;
+            position: relative;
+            z-index: 20;
+            border: 1.5px solid rgba(15, 23, 42, 0.15);
+            background: #f8fafc;
+            color: #0a192f;
+            border-radius: 12px;
+            padding: 9px 14px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .tsc-type-chip:hover { border-color: #059669; color: #064e3b; }
+        .tsc-type-chip.active {
+            background: linear-gradient(135deg, #064e3b 0%, #059669 100%) !important;
+            color: #ffffff !important;
+            border-color: #059669 !important;
+            box-shadow: 0 6px 16px rgba(5, 150, 105, 0.24);
+        }
+
+        .contrib-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        @media (max-width: 600px) {
+            .contrib-grid-2 { grid-template-columns: 1fr; }
+        }
+        .contrib-field {
+            display: grid;
+            gap: 6px;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 20;
+        }
+        .contrib-field label {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #0a192f;
+        }
+        .contrib-input {
+            pointer-events: auto !important;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px 13px;
+            border-radius: 11px;
+            border: 1.5px solid rgba(15, 23, 42, 0.16);
+            background: #ffffff;
+            color: #0a192f !important;
+            font-family: inherit;
+            font-size: 0.92rem;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .contrib-input:focus {
+            outline: none;
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+        }
+
+        .tsc-subj-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px;
+            position: relative;
+            z-index: 25;
+        }
+        .tsc-subj-chip {
+            pointer-events: auto !important;
+            position: relative;
+            z-index: 25;
+            border: 1px solid rgba(6, 78, 59, 0.28);
+            background: rgba(5, 150, 105, 0.09);
+            color: #064e3b;
+            border-radius: 999px;
+            padding: 4px 11px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .tsc-subj-chip:hover {
+            background: #059669;
+            color: #ffffff;
+            border-color: #059669;
+        }
+        .tsc-subj-chip.selected {
+            background: #064e3b !important;
+            color: #ffffff !important;
+            border-color: #064e3b !important;
+        }
+
+        .pdf-dropzone {
+            pointer-events: auto !important;
+            position: relative;
+            z-index: 20;
+            border: 2px dashed rgba(5, 150, 105, 0.42);
+            background: linear-gradient(180deg, #f8fafc 0%, #f0fdf4 100%);
+            border-radius: 14px;
+            padding: 22px 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .pdf-dropzone:hover, .pdf-dropzone.is-dragover {
+            border-color: #c59b27;
+            background: #fefce8;
+        }
+        .file-pill-box {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: #ffffff;
+            border-radius: 11px;
+            border: 1.5px solid rgba(5, 150, 105, 0.32);
+        }
+
+        .contrib-submit-btn {
+            pointer-events: auto !important;
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            margin-top: 8px;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+            color: #ffffff;
+            font-size: 0.98rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(5, 150, 105, 0.30);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .contrib-submit-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        .contrib-submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+        .preview-sticky-wrap {
+            position: sticky;
+            top: 86px;
+            z-index: 15;
+            display: grid;
+            gap: 20px;
+        }
+        .preview-card-shell {
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1px solid rgba(15, 23, 42, 0.10);
+            padding: 18px;
+            box-shadow: 0 12px 30px rgba(10, 25, 47, 0.06);
+        }
+        .live-book-card {
+            border-radius: 14px;
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            border-top: 4px solid #c59b27;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        .live-cover-box {
+            width: 100%;
+            height: 175px;
+            background: linear-gradient(145deg, #071326 0%, #0d213d 60%, #064e3b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .guidelines-card {
+            background: linear-gradient(155deg, #071326 0%, #0d213d 100%);
+            color: #f8fafc;
+            border-radius: 18px;
+            border: 1px solid rgba(230, 199, 110, 0.35);
+            padding: 20px;
+        }
+        .guidelines-card ul {
+            margin: 10px 0 0;
+            padding-left: 18px;
+            display: grid;
+            gap: 8px;
+            font-size: 0.84rem;
+            color: #cbd5e1;
+        }
+
+        .contrib-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(5, 13, 26, 0.76);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .contrib-modal-backdrop.open { display: flex; }
+        .contrib-modal-card {
+            width: min(440px, 95vw);
+            background: linear-gradient(155deg, #071326 0%, #0d213d 65%, #072922 100%);
+            color: #ffffff;
+            border: 1.5px solid rgba(230, 199, 110, 0.45);
+            border-top: 4px solid #10b981;
+            border-radius: 18px;
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: 0 24px 56px rgba(2, 6, 23, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-logo">
+                <img src="images/tsc-emblem.svg" alt="Toppers Study Corner Logo" class="brand-logo-img" />
+                <span class="brand-text-wrap">
+                    <span class="brand-name">Toppers Study Corner</span>
+                    <span class="brand-tagline">Matric • FSc • Tech Skills</span>
+                </span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="matric.html" class="nav-link">Matric</a>
+                <a href="fsc.html" class="nav-link">FSc</a>
+                <a href="quizzes.html" class="nav-link">MCQ Quizzes</a>
+                <a href="courses.html" class="nav-link">Courses</a>
+                <a href="books.html" class="nav-link">Books</a>
+                <a href="order.html" class="nav-link">Get a Book</a>
+                <a href="enroll.html" class="nav-link">Enroll</a>
+                <a href="contribute.html" class="nav-upload-btn active">Upload Notes</a>
+                <a href="admin.html" class="nav-admin-link">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="contrib-hero">
+        <div class="contrib-hero-inner">
+            <div>
+                <div class="contrib-badge">Community Contribution Studio • 2026-27</div>
+                <h1 style="font-size:clamp(1.85rem, 3.2vw, 2.55rem);margin:0 0 12px;color:#ffffff;">
+                    Upload Study Notes, Past Papers &amp; Books
+                </h1>
+                <p style="margin:0;color:#cbd5e1;font-size:1rem;max-width:60ch;line-height:1.55;">
+                    Help Matric, FSc, and Computer Science students prepare smarter. Upload your PDF notes or books with a cover photo—your name gets credited once approved.
+                </p>
+            </div>
+
+            <div class="contrib-steps-card">
+                <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#e6c76e;">How Publishing Works</div>
+                <div class="contrib-step-row"><span class="contrib-step-num">1</span><span>Pick Notes, Past Paper, or Book category</span></div>
+                <div class="contrib-step-row"><span class="contrib-step-num">2</span><span>Attach PDF &amp; optional Cover Photo</span></div>
+                <div class="contrib-step-row"><span class="contrib-step-num">3</span><span>Verified by Admin &amp; published live</span></div>
+            </div>
+        </div>
+    </section>
+
+    <main class="contrib-main">
+        <section class="contrib-studio-card">
+            <form id="contributeUploadForm" novalidate>
+                <p class="studio-section-label">Step 1 • Choose Material Type</p>
+                <input type="hidden" id="contribResourceType" value="Notes" />
+                <div class="tsc-type-grid" role="group" aria-label="Material type">
+                    <button type="button" class="tsc-type-chip active" data-type="Notes" onclick="window.selectContribType(this, 'Notes')">Study Notes</button>
+                    <button type="button" class="tsc-type-chip" data-type="Past Paper" onclick="window.selectContribType(this, 'Past Paper')">Past Paper</button>
+                    <button type="button" class="tsc-type-chip" data-type="Guess Paper" onclick="window.selectContribType(this, 'Guess Paper')">Guess Paper</button>
+                    <button type="button" class="tsc-type-chip" data-type="Course Handout" onclick="window.selectContribType(this, 'Course Handout')">Course Handout</button>
+                    <button type="button" class="tsc-type-chip" data-type="Book" onclick="window.selectContribType(this, 'Book')">Book (Academic / Comic / Novel)</button>
+                </div>
+
+                <div class="contrib-field" id="contribGenreWrap" style="display:none;">
+                    <label for="contribBookGenre">Bookshelf Category</label>
+                    <select id="contribBookGenre" class="contrib-input" onchange="window.updateContribPreview()">
+                        <option value="Academic Books">Academic School / College Book</option>
+                        <option value="Computer Course Books">Computer Course / Tech Book</option>
+                        <option value="Comics">Comic Book</option>
+                        <option value="Motivational">Motivational Book</option>
+                        <option value="Novels">Novel</option>
+                    </select>
+                </div>
+
+                <p class="studio-section-label" style="margin-top:8px;">Step 2 • Academic &amp; Author Details</p>
+
+                <div class="contrib-field">
+                    <label for="contribTitle">Document or Book Title *</label>
+                    <input type="text" id="contribTitle" class="contrib-input" required placeholder="e.g. 11th Physics Chapter 2 Vectors Solved Notes" oninput="window.updateContribPreview()" />
+                </div>
+
+                <div class="contrib-grid-2">
+                    <div class="contrib-field">
+                        <label for="contribSection">Section</label>
+                        <select id="contribSection" class="contrib-input" onchange="window.updateContribPreview()">
+                            <option value="matric">Matric (9th &amp; 10th)</option>
+                            <option value="fsc">FSc / ICS (11th &amp; 12th)</option>
+                            <option value="computer-course">Computer &amp; Tech Courses</option>
+                            <option value="books">Books Library</option>
+                        </select>
+                    </div>
+                    <div class="contrib-field">
+                        <label for="contribClass">Class / Level</label>
+                        <select id="contribClass" class="contrib-input" onchange="window.updateContribPreview()">
+                            <option value="9th">9th Class</option>
+                            <option value="10th">10th Class</option>
+                            <option value="11th">11th Class</option>
+                            <option value="12th">12th Class</option>
+                            <option value="Beginner">Beginner (Course)</option>
+                            <option value="Intermediate">Intermediate (Course)</option>
+                            <option value="Books">Books</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="contrib-grid-2">
+                    <div class="contrib-field">
+                        <label for="contribBoard">Board / Track</label>
+                        <select id="contribBoard" class="contrib-input" onchange="window.updateContribPreview()">
+                            <option value="FBISE">FBISE (Federal Board)</option>
+                            <option value="Punjab Board">Punjab Board</option>
+                            <option value="Sindh Board">Sindh Board</option>
+                            <option value="KPK Board">KPK Board</option>
+                            <option value="General">General / Global</option>
+                        </select>
+                    </div>
+                    <div class="contrib-field">
+                        <label for="contribSubject">Subject / Genre *</label>
+                        <input type="text" id="contribSubject" class="contrib-input" required placeholder="e.g. Physics, Mathematics, C++" oninput="window.updateContribPreview()" />
+                        <div class="tsc-subj-chips">
+                            <button type="button" class="tsc-subj-chip" onclick="window.selectContribSubject('Physics', this)">Physics</button>
+                            <button type="button" class="tsc-subj-chip" onclick="window.selectContribSubject('Chemistry', this)">Chemistry</button>
+                            <button type="button" class="tsc-subj-chip" onclick="window.selectContribSubject('Mathematics', this)">Mathematics</button>
+                            <button type="button" class="tsc-subj-chip" onclick="window.selectContribSubject('Biology', this)">Biology</button>
+                            <button type="button" class="tsc-subj-chip" onclick="window.selectContribSubject('Computer Science', this)">Computer Science</button>
+                            <button type="button" class="tsc-subj-chip" onclick="window.selectContribSubject('English', this)">English</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contrib-field">
+                    <label for="contribAuthor">Your Name (Credited on Card) *</label>
+                    <input type="text" id="contribAuthor" class="contrib-input" required placeholder="e.g. Ayesha K. / M. Hamza" oninput="window.updateContribPreview()" />
+                </div>
+
+                <div class="contrib-field">
+                    <label for="contribDescription">Short Summary / Chapters Covered</label>
+                    <textarea id="contribDescription" class="contrib-input" rows="2" placeholder="Briefly describe what is inside (e.g. Solved exercise MCQs, short questions, and past board numericals)..." oninput="window.updateContribPreview()"></textarea>
+                </div>
+
+                <p class="studio-section-label" style="margin-top:8px;">Step 3 • Attach PDF &amp; Cover Photo</p>
+
+                <div class="contrib-field">
+                    <label>PDF Document *</label>
+                    <div id="pdfDropzone" class="pdf-dropzone" role="button" tabindex="0" aria-label="Upload PDF file" onclick="document.getElementById('contribPdfFile').click()">
+                        <div style="font-size:1.8rem;margin-bottom:4px;">📄</div>
+                        <div style="font-weight:800;color:#0a192f;font-size:0.95rem;">Drag &amp; drop your PDF here, or click to browse</div>
+                        <div style="font-size:0.78rem;color:#64748b;margin-top:4px;">Supports clean PDF documents (.pdf)</div>
+                        <input type="file" id="contribPdfFile" accept="application/pdf,.pdf" hidden onchange="window.handleContribPdfChange(this)" />
+                    </div>
+                    <div id="pdfSelectedBox" class="file-pill-box">
+                        <div style="min-width:0;">
+                            <div id="pdfFileName" style="font-size:0.86rem;font-weight:700;color:#0a192f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+                            <div id="pdfFileSize" style="font-size:0.74rem;color:#059669;font-weight:600;"></div>
+                        </div>
+                        <button type="button" id="removePdfBtn" onclick="window.clearContribPdf(event)" style="border:none;background:#fee2e2;color:#b91c1c;border-radius:8px;padding:6px 10px;font-size:0.76rem;font-weight:700;cursor:pointer;">Remove</button>
+                    </div>
+                </div>
+
+                <div class="contrib-field">
+                    <label for="contribCoverFile">Cover Photo (Optional — JPG / PNG / WebP)</label>
+                    <input type="file" id="contribCoverFile" accept="image/*" class="contrib-input" onchange="window.handleContribCoverChange(this)" />
+                    <div id="coverPreviewBox" class="file-pill-box">
+                        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                            <img id="coverPreviewThumb" alt="Cover preview" style="width:46px;height:62px;object-fit:cover;border-radius:7px;border:1px solid rgba(15,23,42,0.15);" />
+                            <div id="coverFileName" style="font-size:0.84rem;font-weight:700;color:#0a192f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+                        </div>
+                        <button type="button" id="removeCoverBtn" onclick="window.clearContribCover()" style="border:none;background:#fee2e2;color:#b91c1c;border-radius:8px;padding:6px 10px;font-size:0.76rem;font-weight:700;cursor:pointer;">Remove</button>
+                    </div>
+                </div>
+
+                <div id="contribStatusBanner" style="display:none;padding:11px 14px;border-radius:10px;border:1px solid;font-size:0.85rem;font-weight:700;margin-bottom:10px;"></div>
+
+                <button type="submit" id="contribSubmitBtn" class="contrib-submit-btn">Submit for Admin Approval</button>
+            </form>
+        </section>
+
+        <aside class="preview-sticky-wrap">
+            <div class="preview-card-shell">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                    <span style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:#0a192f;">Live Card Preview</span>
+                    <span style="font-size:0.72rem;font-weight:700;color:#059669;background:rgba(5,150,105,0.1);padding:3px 9px;border-radius:999px;">Auto-Updates</span>
+                </div>
+
+                <div class="live-book-card">
+                    <div id="livePreviewCover" class="live-cover-box"></div>
+                    <div style="padding:16px;">
+                        <span id="livePreviewBadge" style="display:inline-block;font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#064e3b;background:rgba(5,150,105,0.10);padding:3px 10px;border-radius:999px;">Notes • Physics</span>
+                        <h3 id="livePreviewTitle" style="margin:9px 0 5px;font-size:1.02rem;color:#0a192f;">Chapter 1: Physical Quantities &amp; Measurement Notes</h3>
+                        <div id="livePreviewMeta" style="font-size:0.76rem;font-weight:700;color:#64748b;margin-bottom:8px;">Matric (9th &amp; 10th) • 9th • FBISE</div>
+                        <p id="livePreviewDesc" style="margin:0 0 12px;font-size:0.84rem;color:#475569;line-height:1.45;">Clean, exam-focused PDF notes with solved numericals and short questions.</p>
+                        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(15,23,42,0.08);">
+                            <small id="livePreviewAuthor" style="font-weight:700;color:#0a192f;">By Student Contributor</small>
+                            <span style="background:linear-gradient(135deg,#c59b27,#eab308);color:#050d1a;font-size:0.72rem;font-weight:800;padding:4px 10px;border-radius:7px;">Get a Book</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guidelines-card">
+                <div style="font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#e6c76e;">Quick Upload Checklist</div>
+                <ul>
+                    <li>Ensure pages are clear, upright, and readable in PDF format.</li>
+                    <li>Include the exact chapter number or book edition in the title.</li>
+                    <li>Adding a clean cover photo helps your book or notes stand out on the shelf.</li>
+                    <li>Every approved upload automatically gets a <strong>Get a Book</strong> order option.</li>
+                </ul>
+            </div>
+        </aside>
+    </main>
+
+    <div id="contribSuccessModal" class="contrib-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contribModalTitle">
+        <div class="contrib-modal-card">
+            <div style="width:52px;height:52px;margin:0 auto 14px;border-radius:999px;background:rgba(16,185,129,0.18);border:1px solid rgba(52,211,153,0.55);color:#6ee7b7;font-size:1.5rem;font-weight:800;display:flex;align-items:center;justify-content:center;">✓</div>
+            <h3 id="contribModalTitle" style="margin:0 0 8px;font-size:1.28rem;font-weight:800;">Upload Submitted Successfully!</h3>
+            <p style="margin:0 0 20px;font-size:0.9rem;color:#cbd5e1;line-height:1.5;">
+                JazakAllah for contributing to Toppers Study Corner. Your PDF is now in the Admin Review Queue and will appear live once approved.
+            </p>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+                <button type="button" onclick="document.getElementById('contribSuccessModal').classList.remove('open')" style="padding:10px 18px;border:none;border-radius:10px;background:linear-gradient(135deg,#065f46,#059669);color:#fff;font-weight:800;cursor:pointer;">Upload Another</button>
+                <button type="button" onclick="document.getElementById('contribSuccessModal').classList.remove('open')" style="padding:10px 18px;border:1px solid rgba(255,255,255,0.25);border-radius:10px;background:rgba(255,255,255,0.08);color:#fff;font-weight:700;cursor:pointer;">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner footer-contact-wrap">
+            <div>
+                <p class="footer-brand">Toppers Study Corner</p>
+                <p style="margin:4px 0 0;color:#cbd5e1;font-size:0.86rem;">Matric • FSc • Tech Skills • Rawalpindi</p>
+            </div>
+            <div class="footer-contact-links">
+                <a href="mailto:toppersstudycorner@gmail.com">Email: toppersstudycorner@gmail.com</a>
+                <a href="enroll.html">Student Enrollment &amp; Queries</a>
+                <a href="contribute.html">Share Notes / Contact Admin</a>
+            </div>
+            <p style="width:100%;margin:10px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);font-size:0.82rem;color:#94a3b8;">© 2026-27 Toppers Study Corner. Built for Students Worldwide.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/pdf-lib.min.js"></script>
+    <script src="js/viewer.js"></script>
+    <script src="js/bookmarks.js"></script>
+    <script src="js/academic-doodles.js"></script>
+    <script src="js/order-widget.js"></script>
+    <script>
+        // @ts-nocheck
+        (function () {
+            let selectedPdfFile = null;
+            let selectedCoverFile = null;
+            let coverDataUrl = "";
+
+            function getClient() {
+                if (window.supabaseClient) return window.supabaseClient;
+                if (typeof db !== "undefined" && db) return db;
+                if (window.db) return window.db;
+                return null;
+            }
+
+            function formatBytes(bytes) {
+                if (!bytes) return "0 KB";
+                const mb = bytes / (1024 * 1024);
+                return mb >= 1 ? mb.toFixed(2) + " MB" : Math.max(1, Math.round(bytes / 1024)) + " KB";
+            }
+
+            window.updateContribPreview = function () {
+                const rType = document.getElementById("contribResourceType")?.value || "Notes";
+                const genre = document.getElementById("contribBookGenre")?.value || "Notes";
+                const sectionSelect = document.getElementById("contribSection");
+                const secLabel = sectionSelect?.options[sectionSelect.selectedIndex]?.text || "Matric";
+                const clsVal = document.getElementById("contribClass")?.value || "9th";
+                const boardVal = document.getElementById("contribBoard")?.value || "FBISE";
+                const subjVal = document.getElementById("contribSubject")?.value.trim() || "Physics";
+                const titleVal = document.getElementById("contribTitle")?.value.trim() || "Chapter 1: Physical Quantities & Measurement Notes";
+                const descVal = document.getElementById("contribDescription")?.value.trim() || "Clean, exam-focused PDF notes with solved numericals and short questions.";
+                const authorVal = document.getElementById("contribAuthor")?.value.trim() || "Student Contributor";
+
+                const prevBadge = document.getElementById("livePreviewBadge");
+                const prevTitle = document.getElementById("livePreviewTitle");
+                const prevMeta = document.getElementById("livePreviewMeta");
+                const prevDesc = document.getElementById("livePreviewDesc");
+                const prevAuthor = document.getElementById("livePreviewAuthor");
+                const prevCoverWrap = document.getElementById("livePreviewCover");
+
+                if (prevBadge) prevBadge.textContent = rType === "Book" ? genre : `${rType} • ${subjVal}`;
+                if (prevTitle) prevTitle.textContent = titleVal;
+                if (prevMeta) prevMeta.textContent = `${secLabel} • ${clsVal} • ${boardVal}`;
+                if (prevDesc) prevDesc.textContent = descVal;
+                if (prevAuthor) prevAuthor.textContent = `By ${authorVal}`;
+
+                if (prevCoverWrap) {
+                    if (coverDataUrl) {
+                        prevCoverWrap.innerHTML = `<img src="${coverDataUrl}" alt="Cover preview" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
+                    } else {
+                        prevCoverWrap.innerHTML = `
+                            <div style="text-align:center;padding:14px;color:#f8fafc;">
+                                <span style="display:inline-block;font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#e6c76e;border:1px solid rgba(230,199,110,0.4);padding:2px 9px;border-radius:999px;margin-bottom:6px;">${rType === "Book" ? genre : rType}</span>
+                                <div style="font-size:0.9rem;font-weight:800;line-height:1.3;">${titleVal.slice(0, 48)}</div>
+                            </div>
+                        `;
+                    }
+                }
+            };
+
+            window.selectContribSubject = function (subjectName, btnEl) {
+                const subjInput = document.getElementById("contribSubject");
+                if (subjInput) {
+                    subjInput.value = subjectName;
+                    subjInput.focus();
+                }
+                document.querySelectorAll(".tsc-subj-chip").forEach((c) => c.classList.remove("selected"));
+                if (btnEl) btnEl.classList.add("selected");
+                window.updateContribPreview();
+            };
+
+            window.selectContribType = function (btnEl, chosenType) {
+                document.querySelectorAll(".tsc-type-chip").forEach((b) => b.classList.remove("active"));
+                if (btnEl) btnEl.classList.add("active");
+                const typeInput = document.getElementById("contribResourceType");
+                const genreWrap = document.getElementById("contribGenreWrap");
+                const genreSelect = document.getElementById("contribBookGenre");
+                const sectionSelect = document.getElementById("contribSection");
+                const classSelect = document.getElementById("contribClass");
+
+                if (typeInput) typeInput.value = chosenType;
+                if (chosenType === "Book") {
+                    if (genreWrap) genreWrap.style.display = "grid";
+                    if (genreSelect && genreSelect.value === "Notes") genreSelect.value = "Academic Books";
+                    if (sectionSelect) sectionSelect.value = "books";
+                    if (classSelect) classSelect.value = "Books";
+                } else {
+                    if (genreWrap) genreWrap.style.display = "none";
+                    if (genreSelect) genreSelect.value = "Notes";
+                    if (sectionSelect && sectionSelect.value === "books") sectionSelect.value = "matric";
+                }
+                window.updateContribPreview();
+            };
+
+            function showBanner(msg, type) {
+                const statusBanner = document.getElementById("contribStatusBanner");
+                if (!statusBanner) return;
+                statusBanner.textContent = msg;
+                statusBanner.style.display = "block";
+                statusBanner.style.background = type === "error" ? "#fef2f2" : "#ecfdf5";
+                statusBanner.style.color = type === "error" ? "#b91c1c" : "#065f46";
+                statusBanner.style.borderColor = type === "error" ? "#fecaca" : "#a7f3d0";
+            }
+
+            window.handleContribPdfFile = function (file) {
+                if (!file) return;
+                if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+                    showBanner("Please select a valid PDF (.pdf) file.", "error");
+                    return;
+                }
+                selectedPdfFile = file;
+                const nameEl = document.getElementById("pdfFileName");
+                const sizeEl = document.getElementById("pdfFileSize");
+                const boxEl = document.getElementById("pdfSelectedBox");
+                const banner = document.getElementById("contribStatusBanner");
+                if (nameEl) nameEl.textContent = file.name;
+                if (sizeEl) sizeEl.textContent = formatBytes(file.size);
+                if (boxEl) boxEl.style.display = "flex";
+                if (banner) banner.style.display = "none";
+            };
+
+            window.handleContribPdfChange = function (input) {
+                if (input && input.files && input.files[0]) {
+                    window.handleContribPdfFile(input.files[0]);
+                }
+            };
+
+            window.clearContribPdf = function (e) {
+                if (e) e.stopPropagation();
+                selectedPdfFile = null;
+                const inp = document.getElementById("contribPdfFile");
+                const box = document.getElementById("pdfSelectedBox");
+                if (inp) inp.value = "";
+                if (box) box.style.display = "none";
+            };
+
+            window.handleContribCoverChange = function (input) {
+                const file = input && input.files && input.files[0];
+                if (!file) return;
+                selectedCoverFile = file;
+                const reader = new FileReader();
+                reader.onload = function () {
+                    coverDataUrl = String(reader.result || "");
+                    const thumb = document.getElementById("coverPreviewThumb");
+                    const nameEl = document.getElementById("coverFileName");
+                    const box = document.getElementById("coverPreviewBox");
+                    if (thumb) thumb.src = coverDataUrl;
+                    if (nameEl) nameEl.textContent = file.name;
+                    if (box) box.style.display = "flex";
+                    window.updateContribPreview();
+                };
+                reader.readAsDataURL(file);
+            };
+
+            window.clearContribCover = function () {
+                selectedCoverFile = null;
+                coverDataUrl = "";
+                const inp = document.getElementById("contribCoverFile");
+                const box = document.getElementById("coverPreviewBox");
+                if (inp) inp.value = "";
+                if (box) box.style.display = "none";
+                window.updateContribPreview();
+            };
+
+            document.addEventListener("DOMContentLoaded", function () {
+                const pdfDropzone = document.getElementById("pdfDropzone");
+                if (pdfDropzone) {
+                    pdfDropzone.addEventListener("dragover", function (e) {
+                        e.preventDefault();
+                        pdfDropzone.classList.add("is-dragover");
+                    });
+                    pdfDropzone.addEventListener("dragleave", function () {
+                        pdfDropzone.classList.remove("is-dragover");
+                    });
+                    pdfDropzone.addEventListener("drop", function (e) {
+                        e.preventDefault();
+                        pdfDropzone.classList.remove("is-dragover");
+                        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+                        if (file) window.handleContribPdfFile(file);
+                    });
+                }
+
+                const form = document.getElementById("contributeUploadForm");
+                if (form) {
+                    form.addEventListener("submit", async function (e) {
+                        e.preventDefault();
+                        const titleVal = document.getElementById("contribTitle")?.value.trim() || "";
+                        const subjectVal = document.getElementById("contribSubject")?.value.trim() || "";
+                        const authorVal = document.getElementById("contribAuthor")?.value.trim() || "";
+                        const descVal = document.getElementById("contribDescription")?.value.trim() || "";
+                        const rTypeVal = document.getElementById("contribResourceType")?.value || "Notes";
+                        const genreVal = rTypeVal === "Book" ? (document.getElementById("contribBookGenre")?.value || "Academic Books") : "Notes";
+                        const sectionVal = document.getElementById("contribSection")?.value || "matric";
+                        const classVal = document.getElementById("contribClass")?.value || "9th";
+                        const boardVal = document.getElementById("contribBoard")?.value || "FBISE";
+
+                        if (!titleVal || !subjectVal || !authorVal) {
+                            showBanner("Please fill in the Title, Subject, and Your Name.", "error");
+                            return;
+                        }
+                        if (!selectedPdfFile) {
+                            showBanner("Please attach a PDF file to upload.", "error");
+                            return;
+                        }
+
+                        const client = getClient();
+                        if (!client) {
+                            showBanner("Database connection unavailable. Please refresh and try again.", "error");
+                            return;
+                        }
+
+                        const submitBtn = document.getElementById("contribSubmitBtn");
+                        if (submitBtn) {
+                            submitBtn.disabled = true;
+                            submitBtn.textContent = "Uploading PDF...";
+                        }
+
+                        try {
+                            const bucket = window.TSC_PDF_BUCKET || "study-materials";
+                            const cleanPdfName = selectedPdfFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+                            const pdfStoragePath = `pending/${Date.now()}-${cleanPdfName}`;
+
+                            const { error: pdfErr } = await client.storage.from(bucket).upload(pdfStoragePath, selectedPdfFile);
+                            if (pdfErr) throw pdfErr;
+
+                            let uploadedCoverUrl = null;
+                            if (selectedCoverFile) {
+                                if (submitBtn) submitBtn.textContent = "Uploading Cover...";
+                                const cleanCoverName = selectedCoverFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+                                const coverStoragePath = `covers/${Date.now()}-${cleanCoverName}`;
+                                const { error: covErr } = await client.storage.from(bucket).upload(coverStoragePath, selectedCoverFile);
+                                if (!covErr) {
+                                    const { data: pubData } = client.storage.from(bucket).getPublicUrl(coverStoragePath);
+                                    uploadedCoverUrl = pubData?.publicUrl || coverStoragePath;
+                                }
+                            }
+
+                            if (submitBtn) submitBtn.textContent = "Submitting for Review...";
+
+                            const basePayload = {
+                                section: sectionVal,
+                                class_level: classVal,
+                                board: boardVal,
+                                resource_type: rTypeVal,
+                                book_genre: genreVal,
+                                cover_url: uploadedCoverUrl,
+                                subject: subjectVal,
+                                title: titleVal,
+                                description: descVal,
+                                contributor_name: authorVal,
+                                file_path: pdfStoragePath,
+                                status: "pending"
+                            };
+
+                            let { error: dbErr } = await client.from("documents").insert([basePayload]);
+                            if (dbErr && /column|book_genre|cover_url/i.test(String(dbErr.message || ""))) {
+                                delete basePayload.book_genre;
+                                delete basePayload.cover_url;
+                                const retry = await client.from("documents").insert([basePayload]);
+                                dbErr = retry.error;
+                            }
+                            if (dbErr) throw dbErr;
+
+                            form.reset();
+                            window.clearContribPdf();
+                            window.clearContribCover();
+                            document.querySelectorAll(".tsc-subj-chip").forEach((c) => c.classList.remove("selected"));
+                            document.querySelectorAll(".tsc-type-chip").forEach((b, i) => b.classList.toggle("active", i === 0));
+                            document.getElementById("contribResourceType").value = "Notes";
+                            document.getElementById("contribGenreWrap").style.display = "none";
+                            window.updateContribPreview();
+
+                            document.getElementById("contribSuccessModal")?.classList.add("open");
+                        } catch (err) {
+                            showBanner("Upload failed: " + (err?.message || "Please try again."), "error");
+                        } finally {
+                            if (submitBtn) {
+                                submitBtn.disabled = false;
+                                submitBtn.textContent = "Submit for Admin Approval";
+                            }
+                        }
+                    });
+                }
+
+                window.updateContribPreview();
+            });
+        })();
+    </script>
+    <script src="js/mobile-polish.js"></script>
+</body>
+</html>

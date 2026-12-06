@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FSc &amp; ICS (11th &amp; 12th) Study Library | Toppers Study Corner</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/notes.css" />
+    <link rel="stylesheet" href="css/viewer.css" />
+    <link rel="stylesheet" href="css/bookmarks.css" />
+    <link rel="stylesheet" href="css/final-polish.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-logo">
+                <img src="images/tsc-emblem.svg" alt="Toppers Study Corner Logo" class="brand-logo-img" />
+                <span class="brand-text-wrap">
+                    <span class="brand-name">Toppers Study Corner</span>
+                    <span class="brand-tagline">Matric • FSc • Tech Skills</span>
+                </span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="matric.html" class="nav-link">Matric</a>
+                <a href="fsc.html" class="nav-link active">FSc</a>
+                <a href="quizzes.html" class="nav-link">MCQ Quizzes</a>
+                <a href="courses.html" class="nav-link">Courses</a>
+                <a href="books.html" class="nav-link">Books</a>
+                <a href="order.html" class="nav-link">Get a Book</a>
+                <a href="enroll.html" class="nav-link">Enroll</a>
+                <a href="contribute.html" class="nav-upload-btn">Upload Notes</a>
+                <a href="admin.html" class="nav-admin-link">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="notes-container">
+        <h1 class="notes-title">FSc &amp; ICS Study Library (11th &amp; 12th Class)</h1>
+        <p class="notes-subtitle">Download verified Part-I &amp; Part-II notes, past papers, and entry-test prep guides.</p>
+        <section class="filter-bar">
+            <input type="text" id="searchInput" class="filter-input" placeholder="Search FSc/ICS subject or title (e.g. Chemistry, Computer, Math)..." />
+            <select id="classSelect" class="filter-select">
+                <option value="all">All FSc / ICS Classes (11th &amp; 12th)</option>
+                <option value="11th">11th Class (Part-I)</option>
+                <option value="12th">12th Class (Part-II)</option>
+            </select>
+            <select id="boardSelect" class="filter-select">
+                <option value="all">All Boards</option>
+                <option value="FBISE">FBISE (Federal)</option>
+                <option value="Punjab Board">Punjab Board</option>
+                <option value="Sindh Board">Sindh Board</option>
+                <option value="KPK Board">KPK Board</option>
+            </select>
+        </section>
+        <section id="notesGrid" class="empty-state">Loading FSc &amp; ICS study materials...</section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner footer-contact-wrap">
+            <div>
+                <p class="footer-brand">Toppers Study Corner</p>
+                <p style="margin:4px 0 0;color:#cbd5e1;font-size:0.86rem;">Matric • FSc • Tech Skills • Rawalpindi</p>
+            </div>
+            <div class="footer-contact-links">
+                <a href="mailto:toppersstudycorner@gmail.com">Email: toppersstudycorner@gmail.com</a>
+                <a href="enroll.html">Student Enrollment &amp; Queries</a>
+                <a href="contribute.html">Share Notes / Contact Admin</a>
+            </div>
+            <p style="width:100%;margin:10px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);font-size:0.82rem;color:#94a3b8;">© 2026-27 Toppers Study Corner. Built for Students Worldwide.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/pdf-lib.min.js"></script>
+    <script src="js/viewer.js"></script>
+    <script src="js/fsc.js"></script>
+    <script src="js/bookmarks.js"></script>
+    <script src="js/academic-doodles.js"></script>
+    <script src="js/order-widget.js"></script>
+    <script src="js/mobile-polish.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Full Page Reader | Toppers Study Corner</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/viewer.css" />
+    <link rel="stylesheet" href="css/final-polish.css" />
+</head>
+<body class="fullpage-reader-shell">
+    <div class="fullpage-reader-bar">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+            <a href="index.html" class="brand-logo" style="padding:2px 6px;">
+                <img src="images/tsc-emblem.svg" alt="Toppers Study Corner Logo" class="brand-logo-img" />
+                <span class="brand-text-wrap">
+                    <span class="brand-name">Toppers Study Corner</span>
+                    <span class="brand-tagline">Full Page Document View • 2026-27</span>
+                </span>
+            </a>
+            <span id="fullpageDocTitle" style="font-weight:700;font-size:0.95rem;color:#e2e8f0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Document Viewer</span>
+        </div>
+        <div class="pdf-modal-actions">
+            <div class="zoom-controls-group" role="group" aria-label="PDF Zoom Controls">
+                <button type="button" id="readerZoomOutBtn" class="zoom-step-btn" title="Zoom out" aria-label="Zoom out">-</button>
+                <span class="zoom-pct-label">100%</span>
+                <button type="button" id="readerZoomInBtn" class="zoom-step-btn" title="Zoom in" aria-label="Zoom in">+</button>
+            </div>
+            <button type="button" id="readerDownloadBtn" class="download-wm-btn">Download PDF</button>
+            <button type="button" id="readerCloseTabBtn" class="pdf-close-btn">Close Tab</button>
+        </div>
+    </div>
+
+    <div id="fullpageDocPages" class="pdf-pages-scroll-host fullpage-pages-host"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/viewer.js"></script>
+    <script src="js/reader.js"></script>
+    <script src="js/academic-doodles.js"></script>
+    <script src="js/order-widget.js"></script>
+    <script src="js/mobile-polish.js"></script>
+</body>
+</html>

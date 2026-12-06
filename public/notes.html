@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matric &amp; FSc Study Library | Toppers Study Corner</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/notes.css" />
+  <link rel="stylesheet" href="css/final-polish.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="images/tsc-emblem.svg" alt="Toppers Study Corner Logo" class="brand-logo-img" />
+        <span class="brand-text-wrap">
+          <span class="brand-name">Toppers Study Corner</span>
+          <span class="brand-tagline">Matric • FSc • Tech Skills</span>
+        </span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="notes.html" class="nav-link">Matric &amp; FSc</a>
+        <a href="quizzes.html" class="nav-link">MCQ Quizzes</a>
+        <a href="courses.html" class="nav-link">Courses</a>
+          <a href="books.html">Books</a>
+                <a href="order.html" class="nav-link">Get a Book</a>
+          <a href="enroll.html">Enroll</a>
+        <a href="contribute.html" class="nav-upload-btn">Upload Notes</a>
+        <a href="admin.html" class="nav-admin-link">Admin</a>
+      </nav>
+    </div>
+  </header>
+  <main class="notes-container">
+    <h1 class="notes-title">Matric &amp; FSc Study Library</h1>
+    <p class="notes-subtitle">Filter verified notes, past papers, and guess papers by class and subject.</p>
+    <section class="filter-bar">
+      <input type="text" id="searchInput" class="filter-input" placeholder="Search by title or subject (e.g. Physics, Math)..." />
+      <select id="sectionSelect" class="filter-select">
+        <option value="all">All Levels (Matric &amp; FSc)</option>
+        <option value="matric">Matric (9th &amp; 10th)</option>
+        <option value="fsc">FSc / ICS (11th &amp; 12th)</option>
+      </select>
+      <select id="classSelect" class="filter-select">
+        <option value="all">All Classes</option>
+        <option value="9th">9th Class</option>
+        <option value="10th">10th Class</option>
+        <option value="11th">11th Class</option>
+        <option value="12th">12th Class</option>
+      </select>
+    </section>
+    <section id="notesGrid" class="empty-state">Loading study materials...</section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner"><p class="footer-brand">Toppers Study Corner</p><p>© 2026 Toppers Study Corner. Built for Students Worldwide.</p></div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/notes.js"></script>
+  <script src="js/academic-doodles.js"></script>
+    <script src="js/order-widget.js"></script>
+    <script src="js/mobile-polish.js"></script>
+</body>
+</html>
+
+
+
+
+

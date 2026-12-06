@@ -1,77 +1,142 @@
-﻿// @ts-nocheck
-(function() {
-    const PAGE = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
-    if (PAGE === "reader.html") return;
+// @ts-nocheck
+(function () {
+    const DOODLE_LAYER_CLASS = "tsc-bg-doodle-layer";
+    const STYLE_ID = "tsc-bg-doodle-style";
 
-    function addHeroCornerDoodles() {
-        const hero = document.querySelector(
-            "section.hero, section.hero-section, section.page-hero, section.calculator-hero"
-        );
-        if (!(hero instanceof HTMLElement) || hero.dataset.tscHeroDone === "1") return;
-        hero.dataset.tscHeroDone = "1";
+    const GLYPHS = [
+        '<path d="M4 19h16M7 16l3-6 4 4 3-8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+        '<circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.3" fill="none"/>',
+        '<path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 7l-2 10" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+        '<path d="M9 4h6v5l4 8a2 2 0 0 1-1.8 3H6.8A2 2 0 0 1 5 17l4-8V4z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/>',
+        '<path d="M4 6h16M6 6v12h12V6M9 14l2-3 2 2 3-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+        '<path d="M12 4l9 4.5-9 4.5-9-4.5L12 4zM6 11v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/>'
+    ];
 
-        Array.from(hero.children).forEach((child) => {
-            if (child instanceof HTMLElement && !child.style.zIndex) {
-                child.style.position = child.style.position || "relative";
-                child.style.zIndex = "1";
+    function injectStyles() {
+        if (document.getElementById(STYLE_ID)) return;
+        const style = document.createElement("style");
+        style.id = STYLE_ID;
+        style.textContent = `
+            .${DOODLE_LAYER_CLASS} {
+                position: absolute;
+                inset: 0;
+                overflow: hidden;
+                pointer-events: none;
+                z-index: 0;
+                user-select: none;
+            }
+            .tsc-doodle-item {
+                position: absolute;
+                color: currentColor;
+                opacity: 0.08;
+                transform-origin: center center;
+            }
+            .tsc-doodle-item svg {
+                width: 100%;
+                height: 100%;
+                display: block;
+            }
+            [data-tsc-doodle-host="true"] > *:not(.${DOODLE_LAYER_CLASS}) {
+                position: relative;
+                z-index: 1;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    function ensureHostPosition(el) {
+        const computed = window.getComputedStyle(el);
+        if (computed.position === "static") {
+            el.style.position = "relative";
+        }
+        el.dataset.tscDoodleHost = "true";
+    }
+
+    function createSvgGlyph(index) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("aria-hidden", "true");
+        svg.innerHTML = GLYPHS[index % GLYPHS.length];
+        return svg;
+    }
+
+    function populateLayer(host, count, isChart) {
+        if (host.querySelector(`:scope > .${DOODLE_LAYER_CLASS}`)) return;
+        ensureHostPosition(host);
+
+        const layer = document.createElement("div");
+        layer.className = DOODLE_LAYER_CLASS;
+
+        const slots = isChart
+            ? [
+                { top: "8%", left: "6%", size: 28, rot: -12, op: 0.09 },
+                { top: "14%", right: "8%", size: 26, rot: 14, op: 0.08 },
+                { bottom: "10%", left: "12%", size: 24, rot: 8, op: 0.08 },
+                { bottom: "12%", right: "6%", size: 30, rot: -10, op: 0.09 }
+            ]
+            : [
+                { top: "10%", left: "4%", size: 36, rot: -14, op: 0.08 },
+                { top: "18%", right: "5%", size: 40, rot: 12, op: 0.08 },
+                { bottom: "14%", left: "7%", size: 32, rot: 10, op: 0.07 },
+                { bottom: "12%", right: "8%", size: 34, rot: -15, op: 0.07 },
+                { top: "48%", left: "2.5%", size: 28, rot: -8, op: 0.06 },
+                { top: "52%", right: "2.5%", size: 28, rot: 9, op: 0.06 }
+            ];
+
+        const activeSlots = slots.slice(0, Math.min(count, slots.length));
+        activeSlots.forEach((slot, idx) => {
+            const item = document.createElement("span");
+            item.className = "tsc-doodle-item";
+            item.style.width = `${slot.size}px`;
+            item.style.height = `${slot.size}px`;
+            item.style.opacity = String(slot.op);
+            item.style.transform = `rotate(${slot.rot}deg)`;
+            if (slot.top !== undefined) item.style.top = slot.top;
+            if (slot.bottom !== undefined) item.style.bottom = slot.bottom;
+            if (slot.left !== undefined) item.style.left = slot.left;
+            if (slot.right !== undefined) item.style.right = slot.right;
+            item.appendChild(createSvgGlyph(idx + (isChart ? 2 : 0)));
+            layer.appendChild(item);
+        });
+
+        host.appendChild(layer);
+    }
+
+    function initDoodles() {
+        injectStyles();
+
+        const isMobile = window.innerWidth < 640;
+
+        const sections = Array.from(
+            document.querySelectorAll("section, .hero, main > div[class*='section']")
+        ).filter((el) => {
+            if (el.closest("header, nav, footer")) return false;
+            const rect = el.getBoundingClientRect();
+            return rect.height >= 120 && rect.width >= 200;
+        });
+
+        sections.forEach((sec) => {
+            populateLayer(sec, isMobile ? 3 : 6, false);
+        });
+
+        const chartContainers = Array.from(
+            document.querySelectorAll(
+                "[class*='chart' i], [id*='chart' i], .recharts-wrapper, .chartjs-render-monitor, canvas"
+            )
+        ).map((el) => (el.tagName === "CANVAS" ? el.parentElement : el))
+         .filter((el, idx, arr) => el && arr.indexOf(el) === idx && !el.closest("header, nav, footer"));
+
+        chartContainers.forEach((box) => {
+            const rect = box.getBoundingClientRect();
+            if (rect.height >= 90 && rect.width >= 140) {
+                populateLayer(box, isMobile ? 2 : 4, true);
             }
         });
-
-        const wrap = document.createElement("div");
-        wrap.setAttribute("aria-hidden", "true");
-        wrap.style.cssText = "position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;";
-        wrap.innerHTML = `
-      <svg width="100%" height="100%" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="115" cy="95" r="46" stroke="#34D399" stroke-opacity="0.24" stroke-width="1.6" stroke-dasharray="5 5"/>
-        <polygon points="95,112 115,76 135,112" stroke="#E6C76E" stroke-opacity="0.34" stroke-width="1.6"/>
-        <path d="M1315 74L1322 90L1338 97L1322 104L1315 120L1308 104L1292 97L1308 90L1315 74Z" stroke="#E6C76E" stroke-opacity="0.38" stroke-width="1.6"/>
-        <ellipse cx="1280" cy="275" rx="64" ry="20" transform="rotate(-26 1280 275)" stroke="#6EE7B7" stroke-opacity="0.22" stroke-width="1.5"/>
-        <ellipse cx="1280" cy="275" rx="64" ry="20" transform="rotate(26 1280 275)" stroke="#E6C76E" stroke-opacity="0.22" stroke-width="1.5"/>
-        <circle cx="1280" cy="275" r="4.5" fill="#34D399" fill-opacity="0.45"/>
-        <text x="175" y="165" fill="#E6C76E" fill-opacity="0.24" font-family="Georgia, serif" font-size="20" font-style="italic">∑ f(x)</text>
-        <text x="1180" y="155" fill="#6EE7B7" fill-opacity="0.24" font-family="monospace" font-size="18">&lt;/&gt;</text>
-      </svg>
-    `;
-        hero.insertBefore(wrap, hero.firstChild);
     }
 
-    let variantIndex = 0;
-
-    function tagCards() {
-        const selectors = [
-            ".card",
-            ".subject-card",
-            ".resource-card",
-            ".note-card",
-            ".material-card",
-            ".feature-card",
-            ".upload-card",
-            ".recent-card",
-            ".grid > div",
-            ".cards-grid > div"
-        ];
-        const nodes = document.querySelectorAll(selectors.join(", "));
-        nodes.forEach((el) => {
-            if (!(el instanceof HTMLElement) || el.dataset.tscTagged === "1") return;
-            if (el.closest("header, nav, footer, .hero, .hero-section, .page-hero, .calculator-hero")) return;
-            if (el.offsetHeight < 95 || el.offsetWidth < 160) return;
-            if (el.className && /aggregate|result|summary|dark|streak/i.test(el.className)) return;
-
-            el.dataset.tscTagged = "1";
-            el.classList.add("tsc-doodle-card", "tsc-doodle-v" + (variantIndex % 4));
-            variantIndex++;
-        });
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initDoodles);
+    } else {
+        initDoodles();
     }
-
-    document.addEventListener("DOMContentLoaded", function() {
-        addHeroCornerDoodles();
-        tagCards();
-
-        if (typeof MutationObserver !== "undefined" && document.body) {
-            const observer = new MutationObserver(function() {
-                tagCards();
-            });
-            observer.observe(document.body, { childList: true, subtree: true });
-        }
-    });
 })();
